@@ -38,8 +38,6 @@ export function MeScreen({ onGoToTasks }: { onGoToTasks: () => void }) {
           </div>
         </div>
 
-        <p className="mt-3 px-1 text-[12px] text-muted">{t("me.stayNote")}</p>
-
         <h2 className="mt-5 mb-2 px-1 text-[12px] font-extrabold tracking-[0.06em] text-muted uppercase">{t("me.demo")}</h2>
         <div className="space-y-2">
           {!manager && (

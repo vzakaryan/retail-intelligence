@@ -183,8 +183,8 @@ rail, second column). Never use `@3xl:` inside the swipe card (it is its own con
   `src/data/team.ts`); demo chips on the login screen fill them in. **The demo always
   opens on the login page** (user's choice, 2026-12-01) so the client sees the logo and
   picks a role; nothing about the session is stored. The real app would be a one-time
-  login like Instagram — the "you stay signed in" lines on the login and profile screens
-  describe that promise.
+  login like Instagram; the "you stay signed in" lines were removed from the demo
+  (user, 2026-12-01) because they contradicted the login-first start.
 - **Swipe right / Done button → quantity sheet:** how many units went on the shelf.
   The number starts at the system's **suggestion** (labelled "Suggested: N", editable,
   "Use suggested" chip); 0 is not allowed (use Couldn't do). A soft note shows when the

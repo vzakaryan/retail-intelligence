@@ -44,9 +44,7 @@ export function LoginScreen() {
             <p className="text-[16px] leading-snug font-bold text-primary">{t("login.product")}</p>
           </div>
         </div>
-        <p className="mt-5 text-[15px] text-ink-2">{t("login.subtitle")}</p>
-
-        <label className="mt-7 block text-[13px] font-bold text-ink-2" htmlFor="emp">{t("login.employeeId")}</label>
+        <label className="mt-8 block text-[13px] font-bold text-ink-2" htmlFor="emp">{t("login.employeeId")}</label>
         <input id="emp" inputMode="numeric" autoComplete="username" value={id} onChange={(e) => setId(e.target.value)} className="mt-1.5 h-13 w-full rounded-ctl border-[1.5px] border-line bg-subtle px-4 text-[16px] outline-none focus:border-primary focus:bg-white" />
 
         <label className="mt-4 block text-[13px] font-bold text-ink-2" htmlFor="pin">{t("login.pin")}</label>
