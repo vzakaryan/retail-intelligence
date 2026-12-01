@@ -1,0 +1,225 @@
+{
+  "login": {
+    "title": "Retail Intelligence",
+    "subtitle": "Sign in once. You stay signed in on this phone.",
+    "employeeId": "Employee ID",
+    "pin": "PIN",
+    "submit": "Sign in",
+    "demoAs": "Demo: sign in as",
+    "asStocker": "Shelf stocker",
+    "asManager": "Store manager",
+    "product": "Shelf Assistant"
+  },
+  "tabs": {
+    "tasks": "Tasks",
+    "history": "History",
+    "me": "Me",
+    "team": "Team",
+    "alerts": "Alerts"
+  },
+  "tasks": {
+    "greeting": "Hi, {{name}}",
+    "date": "Tue, Nov 10",
+    "progress": "{{done}} of {{total}} tasks reviewed",
+    "hint": "Swipe right when done · left if you couldn't · up for later",
+    "hintClose": "Got it",
+    "empty": {
+      "title": "All done for now",
+      "text": "New tasks appear here when the system finds a shelf that needs attention.",
+      "done": "Done",
+      "units": "Put on shelf",
+      "cant": "Couldn't do",
+      "demoSend": "Demo: send a new task"
+    },
+    "reminder": "{{name}} sent you a reminder: please finish your urgent tasks.",
+    "upNext": "Up next · {{count}}",
+    "upNextEmpty": "This is the last task for now."
+  },
+  "card": {
+    "kind": "Check and fill the shelf",
+    "urgent": "Urgent",
+    "today": "Today",
+    "byTime": "by {{time}}",
+    "postponed": "Postponed",
+    "location": "Aisle {{aisle}} · {{spot}}",
+    "onShelf": "On shelf",
+    "backroom": "In backroom",
+    "suggested": "Suggested to add",
+    "why": "Why now",
+    "units_one": "{{count}} pc",
+    "units_other": "{{count}} pcs",
+    "position": "{{n}} of {{total}}",
+    "aisle": "Aisle {{aisle}}"
+  },
+  "why": {
+    "runsOut": "May run out by {{time}}",
+    "online": "{{count}} of today's online orders include it",
+    "fast": "Selling faster than usual",
+    "hot": "Hot weather, so it sells more",
+    "promo": "A promotion starts on Friday",
+    "backroomZero": "System shows 0 in the backroom. Look in the back warehouse too.",
+    "reassigned": "Your manager gave you this task"
+  },
+  "stamp": {
+    "done": "DONE",
+    "cant": "COULDN'T DO",
+    "later": "LATER"
+  },
+  "actions": {
+    "done": "Done",
+    "cant": "Couldn't do",
+    "later": "Later",
+    "undo": "Undo"
+  },
+  "qty": {
+    "title": "How many did you put on the shelf?",
+    "suggested": "Suggested: {{count}}",
+    "note": "The system suggests this amount. Change it to what you really put.",
+    "useSuggested": "Use suggested",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "backroomNote": "The system shows {{count}} in the backroom.",
+    "zeroHint": "If nothing went on the shelf, close this and choose Couldn't do.",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "cant": {
+    "title": "Why couldn't you do it?",
+    "sub": "Pick a reason. Your manager will see it.",
+    "reasons": {
+      "noStock": "No stock in the backroom",
+      "full": "The shelf is already full",
+      "notFound": "Can't find the product",
+      "blocked": "The shelf is blocked or being cleaned",
+      "damaged": "Product is damaged or expired",
+      "noTime": "Not enough time",
+      "other": "Other reason"
+    },
+    "otherPlaceholder": "Write the reason",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "toast": {
+    "done_one": "Done · {{count}} pc added",
+    "done_other": "Done · {{count}} pcs added",
+    "cant": "Marked as couldn't do",
+    "later": "Moved to the end of your list",
+    "newTask": "New task from the system"
+  },
+  "history": {
+    "title": "History",
+    "sub": "Today, Tue Nov 10",
+    "empty": "Nothing yet. Tasks you finish show up here.",
+    "added": "Added {{count}}",
+    "suggestedWas": "suggested {{count}}",
+    "doneLabel": "Done",
+    "cantLabel": "Couldn't do",
+    "reopen": "Reopen"
+  },
+  "me": {
+    "role": "Shelf stocker",
+    "store": "Store",
+    "employeeId": "Employee ID",
+    "language": "Language",
+    "stayNote": "You stay signed in on this phone until you sign out.",
+    "demo": "Demo tools",
+    "sendTask": "Send a new task",
+    "noMoreTasks": "No more demo tasks",
+    "reset": "Start the day again",
+    "signOut": "Sign out",
+    "roleManager": "Store manager",
+    "switchHintStocker": "Sign out and sign in as Anna M. to see the manager view. What you did here stays.",
+    "switchHintManager": "Sign out and sign in as Aram H. to see the stocker's side."
+  },
+  "frame": {
+    "phone": "Phone",
+    "tablet": "Tablet"
+  },
+  "mgr": {
+    "teamTitle": "Team today",
+    "attention": "Needs your attention",
+    "allGood": "Nothing needs your attention right now.",
+    "moreAlerts_one": "{{count}} more alert",
+    "moreAlerts_other": "{{count}} more alerts",
+    "kpiDone": "Tasks done",
+    "kpiOnTime": "Done on time",
+    "kpiCant": "Couldn't do",
+    "people_one": "People · {{count}} on shift",
+    "people_other": "People · {{count}} on shift",
+    "worstFirst": "Worst first",
+    "live": "LIVE",
+    "personLine": "{{done}} of {{total}} done",
+    "cantPart_one": "{{count}} couldn't",
+    "cantPart_other": "{{count}} couldn't",
+    "overduePart_one": "{{count}} overdue",
+    "overduePart_other": "{{count}} overdue",
+    "status": {
+      "overdue_one": "{{count}} overdue",
+      "overdue_other": "{{count}} overdue",
+      "notStarted": "Not started",
+      "cant_one": "{{count}} couldn't do",
+      "cant_other": "{{count}} couldn't do",
+      "onTrack": "On track",
+      "allDone": "All done"
+    },
+    "back": "Team",
+    "shift": "Shelf stocker · shift {{shift}} · {{area}}",
+    "call": "Call",
+    "sendReminder": "Send reminder",
+    "reassign": "Reassign",
+    "k": {
+      "done": "Done",
+      "cant": "Couldn't",
+      "overdue": "Overdue",
+      "onTime": "On time"
+    },
+    "todayTasks_one": "Today · {{count}} task",
+    "todayTasks_other": "Today · {{count}} tasks",
+    "added": "Added {{qty}} · suggested {{suggested}}",
+    "dueLate": "Due {{due}} · {{min}} min late",
+    "due": "Due {{due}}",
+    "chartTitle": "Done on time, by week",
+    "chartSub": "{{name}} vs. team average ({{avg}}%)",
+    "thisWeek": "This week",
+    "teamAvg": "Team {{avg}}%",
+    "alertsTitle": "Alerts",
+    "openTab": "Open · {{count}}",
+    "resolvedTab": "Resolved · {{count}}",
+    "noOpen": "No open alerts. Good job, team!",
+    "reasonsTitle": "Why tasks weren't done · this week",
+    "reasonsNote": "If one reason keeps coming up, fix the cause, not the person: e.g. “no stock in the backroom” often means the stock count is wrong.",
+    "openTasks_one": "{{count}} open task",
+    "openTasks_other": "{{count}} open tasks",
+    "reassignTitle": "Give {{name}}'s tasks to…",
+    "reassignSub_one": "This task moves to the person you pick and shows up in their app.",
+    "reassignSub_other": "These {{count}} tasks move to the person you pick and show up in their app.",
+    "alert": {
+      "overdue_one": "{{name}} · {{count}} task overdue",
+      "overdue_other": "{{name}} · {{count}} tasks overdue",
+      "overdueSub": "{{products}} · up to {{min}} min late",
+      "notStarted": "{{name}} hasn't opened the app",
+      "notStartedSub_one": "Shift began {{start}} · {{count}} task waiting",
+      "notStartedSub_other": "Shift began {{start}} · {{count}} tasks waiting",
+      "repeat_one": "{{product}}: couldn't do",
+      "repeat_other": "{{product}}: couldn't do {{count}} times today",
+      "repeatSub": "{{name}} · “{{reason}}”. The system shows {{backroom}} in the backroom — check the count.",
+      "remind": "Remind",
+      "call": "Call",
+      "reassign": "Reassign",
+      "check": "Mark as checked",
+      "how": {
+        "reminded": "Reminder sent at {{at}}",
+        "called": "Called at {{at}}",
+        "reassigned": "Tasks reassigned at {{at}}",
+        "checked": "Checked at {{at}}"
+      }
+    },
+    "toast": {
+      "reminded": "Reminder sent to {{name}}",
+      "called": "Call logged: {{name}}",
+      "reassigned_one": "{{count}} task moved to {{name}}",
+      "reassigned_other": "{{count}} tasks moved to {{name}}",
+      "checked": "Marked as checked"
+    }
+  }
+}

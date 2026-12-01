@@ -1,0 +1,171 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Blend A · Light</title><style>@font-face{font-family:Inter;font-weight:400;src:url(../../../../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:500;src:url(../../../../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2)}@font-face{font-family:Inter;font-weight:600;src:url(../../../../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}@font-face{font-family:Inter;font-weight:700;src:url(../../../../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}@font-face{font-family:Inter;font-weight:800;src:url(../../../../node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#dedee8;padding:30px 32px 34px;width:1290px;-webkit-font-smoothing:antialiased}
+.title{margin-bottom:20px}.title h1{font-size:26px;font-weight:800;color:#151827}.title p{font-size:15px;color:#555a6e;margin-top:4px;max-width:1220px}
+.row3{display:flex;gap:28px;align-items:flex-start}
+.phone{width:390px;height:844px;border:8px solid #101114;border-radius:50px;overflow:hidden;position:relative;display:flex;flex-direction:column;flex:none}
+.tablet{width:1180px;height:820px;border:12px solid #101114;border-radius:36px;overflow:hidden;position:relative;display:flex;flex:none}
+.overlay{position:absolute;inset:0;z-index:5;background:rgba(21,24,39,.38)}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:6}
+.cap{font-size:13px;font-weight:700;color:#555a6e;margin:10px 0 0 6px}
+
+.a{background:#F5F4FB;color:#151827}
+.sb{height:46px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 28px 6px;font-size:14px;font-weight:600;flex:none}
+.stories{display:flex;gap:4px;padding:10px 20px 0}.stories i{flex:1;height:4px;border-radius:2px;background:#E2DFF0}.stories i.on{background:#5B3FE0}
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 12px;flex:none}
+.hdr b{font-size:22px;font-weight:800;display:block;letter-spacing:-.01em}.hdr small{color:#7A7F93;font-size:13px}
+.avatar{width:40px;height:40px;border-radius:50%;background:#EDE9FD;display:grid;place-items:center;font-weight:800;color:#5B3FE0;font-size:14px;flex:none}
+.card{margin:0 14px;flex:1;border-radius:30px;background:#fff;border:1px solid #ECEAF5;box-shadow:0 18px 40px rgba(60,40,150,.10);padding:18px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:10px}
+.chip{background:#FDECEC;color:#D63B3B;font-weight:800;font-size:12px;padding:6px 11px;border-radius:99px;letter-spacing:.04em}
+.by{font-weight:700;font-size:14px;color:#464B5E}.step{margin-left:auto;font-size:12px;color:#7A7F93;font-weight:600}
+.glow{align-self:center;width:156px;height:118px;display:grid;place-items:center;background:radial-gradient(closest-side,rgba(91,63,224,.16),transparent)}
+.emo{font-size:76px}
+.name{text-align:center}.name h1{font-size:28px;font-weight:800;letter-spacing:-.01em}.name p{font-size:12px;color:#7A7F93;margin-top:3px}
+.loc{display:flex;gap:8px;align-items:center;justify-content:center;background:#F6F5FB;border-radius:14px;padding:11px;font-weight:700;font-size:14px;color:#2E3245}.loc svg{color:#5B3FE0}
+.tiles{display:flex;gap:8px}.tiles div{flex:1;background:#F6F5FB;border-radius:16px;padding:12px 4px 10px;text-align:center}
+.tiles b{display:block;font-size:30px;font-weight:800;line-height:1}.tiles i{display:block;font-style:normal;font-size:11px;color:#7A7F93;margin-top:6px;font-weight:600}
+.tiles .low b{color:#D63B3B}.tiles .sug{background:#C8F25A}.tiles .sug b{color:#1C2608}.tiles .sug i{color:#3F5113}
+.why{font-size:13px;color:#464B5E;display:flex;flex-direction:column;gap:6px;padding:2px 4px}.why div{display:flex;gap:8px;align-items:flex-start;line-height:1.3}.why svg{color:#8B80E8;margin-top:1px}
+.btns{display:flex;justify-content:center;align-items:flex-end;gap:14px;padding:16px 12px 12px;flex:none}
+.b{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#464B5E;width:76px}
+.b span{display:grid;place-items:center;border-radius:50%;background:#fff}
+.b.undo span{width:48px;height:48px;border:1.5px solid #E4E1F0;color:#7A7F93}
+.b.cant span{width:66px;height:66px;border:2px solid #E5484D;color:#E5484D}
+.b.later span{width:50px;height:50px;border:2px solid #F0A020;color:#C77D00}
+.b.done span{width:78px;height:78px;background:#C8F25A;color:#1C2608;box-shadow:0 10px 26px rgba(140,190,20,.45)}
+.tabs{display:flex;border-top:1px solid #ECEAF5;padding:10px 0 20px;background:#fff;flex:none}
+.tabs div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#9A9EB0;position:relative}.tabs .on{color:#5B3FE0}
+.tabs em{position:absolute;top:-4px;left:calc(50% + 6px);background:#E5484D;color:#fff;font-style:normal;font-size:10px;font-weight:800;border-radius:99px;padding:1px 6px}
+.sheetbox{background:#fff;border-radius:32px 32px 0 0;padding:12px 22px 28px}
+.grip{width:40px;height:5px;border-radius:3px;background:#E2DFF0;margin:0 auto 16px}
+.mini{display:flex;gap:12px;align-items:center}.mini .e{width:48px;height:48px;border-radius:15px;background:#F3F0FE;display:grid;place-items:center;font-size:26px}
+.mini b{font-size:15px;display:block}.mini small{font-size:12px;color:#7A7F93}
+h2{font-size:22px;font-weight:800;margin:18px 0 6px;letter-spacing:-.01em}
+.stepper{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+.stepper .c{width:58px;height:58px;border-radius:50%;background:#F3F0FE;display:grid;place-items:center;color:#5B3FE0}
+.stepper .n{font-size:84px;font-weight:800;color:#5B3FE0;min-width:130px;text-align:center;line-height:1;letter-spacing:-.03em}
+.sugrow{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.pill{border-radius:99px;padding:7px 13px;font-size:13px;font-weight:700;background:#EEF9CC;color:#3F5113}.pill.o{background:none;border:1.5px solid #E2DFF0;color:#464B5E}
+.note{text-align:center;font-size:12px;color:#7A7F93;margin-top:10px}
+.actions{display:flex;gap:10px;margin-top:20px}.actions div{height:56px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:16px}
+.ghost{flex:1;background:#F3F2F8;color:#464B5E}.main{flex:2.3;background:#C8F25A;color:#1C2608}.main.red{background:#E5484D;color:#fff}
+.rlist{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.r{display:flex;align-items:center;gap:12px;background:#F7F6FB;border:1.5px solid transparent;border-radius:16px;padding:0 14px;height:50px;font-size:15px;font-weight:600}
+.r .rd{width:22px;height:22px;border-radius:50%;border:2px solid #C9C6DA;background:#fff}
+.r.sel{border-color:#E5484D;background:#FDECEC;color:#B4282D}.r.sel .rd{border-color:#E5484D;background:#E5484D;box-shadow:inset 0 0 0 4px #FDECEC}
+
+/* B = "in the middle": dark Night-shift card on the light screen */
+.bb .card{background:linear-gradient(180deg,#2B2655,#1C1937);border-color:#332D62;color:#F3F2FA;box-shadow:0 20px 44px rgba(40,25,110,.30)}
+.bb .loc,.bb .tiles div{background:rgba(255,255,255,.08);color:#E6E4F5}.bb .loc svg{color:#C8F25A}
+.bb .tiles .sug{background:#C8F25A}.bb .tiles i{color:#A9A4CC}.bb .tiles .low b{color:#FF8A8E}
+.bb .name p,.bb .step{color:#A9A4CC}.bb .why{color:#D3CFEA}.bb .why svg{color:#A9A4CC}
+.bb .chip{background:rgba(229,72,77,.22);color:#FF9A9E}.bb .by{color:#E6E4F5}
+.bb .glow{background:radial-gradient(closest-side,rgba(200,242,90,.24),transparent)}
+
+/* ---------------- manager view ---------------- */
+.scroll{flex:1;overflow:hidden;padding:0 16px}
+.seg{display:flex;background:#ECEAF5;border-radius:12px;padding:3px;margin:0 0 14px}.seg div{flex:1;text-align:center;font-size:13px;font-weight:700;color:#7A7F93;padding:7px 0;border-radius:10px}.seg .on{background:#fff;color:#151827;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sec{font-size:12px;font-weight:800;letter-spacing:.06em;color:#7A7F93;text-transform:uppercase;margin:4px 4px 8px;display:flex;justify-content:space-between}
+.alert{display:flex;gap:12px;background:#fff;border:1px solid #ECEAF5;border-radius:18px;padding:12px;margin-bottom:8px;align-items:center}
+.alert .ai{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.alert b{font-size:14px;display:block;line-height:1.25}.alert small{font-size:12px;color:#7A7F93;display:block;margin-top:2px;line-height:1.3}
+.alert .act{margin-left:auto;flex:none;font-size:12px;font-weight:800;color:#5B3FE0;background:#F3F0FE;padding:7px 11px;border-radius:99px}
+.red .ai{background:#FDECEC;color:#D63B3B}.amb .ai{background:#FFF3DD;color:#C77D00}.gry .ai{background:#F0F0F5;color:#7A7F93}
+.red{border-left:4px solid #E5484D}.amb{border-left:4px solid #F0A020}.gry{border-left:4px solid #B3B6C4}
+.kpis{display:flex;gap:8px;margin:6px 0 16px}.kpis div{flex:1;background:#fff;border:1px solid #ECEAF5;border-radius:16px;padding:11px 10px}
+.kpis b{font-size:22px;font-weight:800;display:block;line-height:1.1}.kpis b small{font-size:13px;color:#7A7F93;font-weight:700}.kpis i{font-style:normal;font-size:11px;color:#7A7F93;font-weight:600}
+.kpis .good b{color:#138A4B}
+.person{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #ECEAF5;border-radius:18px;padding:11px 12px;margin-bottom:8px}
+.pa{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+.person .pm{flex:1;min-width:0}.person b{font-size:14px}.person .pb{height:6px;border-radius:3px;background:#EEEDF5;margin-top:7px;overflow:hidden;display:flex}
+.person .pb i{display:block;height:100%}.person .pb .d{background:#5B3FE0}.person .pb .c{background:#F0A020}.person .pb .o{background:#E5484D}
+.person .num{font-size:12px;color:#7A7F93;font-weight:600;margin-top:5px}
+.st{font-size:11px;font-weight:800;padding:5px 9px;border-radius:99px;flex:none}
+.st.ok{background:#E7F6EE;color:#138A4B}.st.bad{background:#FDECEC;color:#D63B3B}.st.idle{background:#F0F0F5;color:#7A7F93}.st.warn{background:#FFF3DD;color:#B86A05}
+.back{display:flex;align-items:center;gap:4px;color:#5B3FE0;font-weight:700;font-size:14px;padding:10px 14px 0}
+.prof{display:flex;gap:14px;align-items:center;padding:12px 20px 14px}.prof .pa{width:56px;height:56px;font-size:18px}
+.prof b{font-size:22px;font-weight:800;display:block}.prof small{font-size:13px;color:#7A7F93}
+.pbtns{display:flex;gap:8px;padding:0 16px 14px}.pbtns div{flex:1;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:14px}
+.pbtns .o{background:#fff;border:1.5px solid #E2DFF0;color:#2E3245}.pbtns .p{background:#5B3FE0;color:#fff}
+.k4{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}.k4 div{background:#fff;border:1px solid #ECEAF5;border-radius:14px;padding:9px 4px;text-align:center}
+.k4 b{font-size:21px;font-weight:800;display:block;line-height:1.1}.k4 i{font-style:normal;font-size:10.5px;color:#7A7F93;font-weight:700}
+.k4 .kr b{color:#D63B3B}.k4 .w b{color:#C77D00}.k4 .g b{color:#138A4B}
+.tl{background:#fff;border:1px solid #ECEAF5;border-radius:18px;padding:4px 12px;margin-bottom:14px}
+.tr{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #F0EFF6}.tr:last-child{border:none}
+.tr .ti{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
+.tr .ti.d{background:#EEF9CC;color:#3F5113}.tr .ti.c{background:#FFF3DD;color:#C77D00}.tr .ti.o{background:#FDECEC;color:#D63B3B}
+.tr .tm{flex:1;min-width:0}.tr b{font-size:13.5px;display:block}.tr small{font-size:12px;color:#7A7F93}.tr small.o{color:#D63B3B;font-weight:700}
+.tr .t{font-size:12px;color:#7A7F93;font-weight:600;flex:none}
+.chart{background:#fff;border:1px solid #ECEAF5;border-radius:18px;padding:12px 14px}
+.chart h3{font-size:13px;font-weight:800}.chart p{font-size:11.5px;color:#7A7F93}
+.bars{display:flex;gap:14px;align-items:flex-end;height:112px;margin-top:20px;position:relative}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#464B5E}
+.bars i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:#CFC4FB}.bars .last i{background:#E5484D}
+.bars .avg{position:absolute;left:0;right:0;border-top:2px dashed #138A4B}
+.bars .avg span{position:absolute;right:0;top:-17px;font-size:10px;color:#138A4B;font-weight:800}
+.reasons{background:#fff;border:1px solid #ECEAF5;border-radius:18px;padding:12px 14px}
+.rr{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;margin-top:8px}.rr span{flex:1}.rr i{display:block;height:8px;border-radius:4px;background:#F0A020}.rr b{width:20px;text-align:right}
+
+</style></head><body><div class="title"><h1>Blend A · Light</h1><p>Night shift's layout (story progress, glowing Done, big numbers, lime “suggested”) on the current light purple app: white card, lavender background, purple for the app, lime only for Done / suggested.</p></div><div class="row3"><div class="phone a "><div class="sb"><span>10:24</span><span>●●● &nbsp;82%</span></div>
+<div class="stories"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="hdr"><div><b>Hi, Aram</b><small>Komitas Ave, Arabkir · Tue, Nov 10</small></div><div class="avatar">AH</div></div>
+<div class="card">
+ <div class="row"><span class="chip">● URGENT</span><span class="by">by 11:00</span><span class="step">1 of 8</span></div>
+ <div class="glow"><span class="emo">🥚</span></div>
+ <div class="name"><h1>Eggs (10-pack)</h1><p>EGG-010 · Check and fill the shelf</p></div>
+ <div class="loc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Aisle 3 · Fridge 2 · Shelf B</div>
+ <div class="tiles"><div class="low"><b>9</b><i>On shelf</i></div><div><b>40</b><i>In backroom</i></div><div class="sug"><b>30</b><i>Suggested to add</i></div></div>
+ <div class="why"><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>9 of today's online orders include it</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>May run out by 11:00</div></div>
+</div>
+<div class="btns">
+ <div class="b undo"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>Undo</div>
+ <div class="b cant"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Couldn't do</div>
+ <div class="b later"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>Later</div>
+ <div class="b done"><span><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 6 9 17l-5-5"/></svg></span>Done</div>
+</div>
+<div class="tabs"><div class="on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg>Tasks</div><div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg>History</div><div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Me</div></div></div><div class="phone a "><div class="sb"><span>10:24</span><span>●●● &nbsp;82%</span></div>
+<div class="stories"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="hdr"><div><b>Hi, Aram</b><small>Komitas Ave, Arabkir · Tue, Nov 10</small></div><div class="avatar">AH</div></div>
+<div class="card">
+ <div class="row"><span class="chip">● URGENT</span><span class="by">by 11:00</span><span class="step">1 of 8</span></div>
+ <div class="glow"><span class="emo">🥚</span></div>
+ <div class="name"><h1>Eggs (10-pack)</h1><p>EGG-010 · Check and fill the shelf</p></div>
+ <div class="loc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Aisle 3 · Fridge 2 · Shelf B</div>
+ <div class="tiles"><div class="low"><b>9</b><i>On shelf</i></div><div><b>40</b><i>In backroom</i></div><div class="sug"><b>30</b><i>Suggested to add</i></div></div>
+ <div class="why"><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>9 of today's online orders include it</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>May run out by 11:00</div></div>
+</div>
+<div class="btns">
+ <div class="b undo"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>Undo</div>
+ <div class="b cant"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Couldn't do</div>
+ <div class="b later"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>Later</div>
+ <div class="b done"><span><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 6 9 17l-5-5"/></svg></span>Done</div>
+</div>
+<div class="tabs"><div class="on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg>Tasks</div><div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg>History</div><div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Me</div></div><div class="overlay"></div><div class="sheet"><div class="sheetbox"><div class="grip"></div>
+<div class="mini"><div class="e">🥚</div><div><b>Eggs (10-pack)</b><small>Aisle 3 · Fridge 2 · Shelf B</small></div></div>
+<h2>How many did you put on the shelf?</h2>
+<div class="stepper"><div class="c"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"/></svg></div><div class="n">28</div><div class="c"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14M12 5v14"/></svg></div></div>
+<div class="sugrow"><span class="pill">Suggested: 30</span><span class="pill o">Use suggested</span></div>
+<div class="note">The system suggests this amount. Change it to what you really put.</div>
+<div class="actions"><div class="ghost">Cancel</div><div class="main">Confirm · 28 pcs</div></div></div></div></div><div class="phone a "><div class="sb"><span>10:24</span><span>●●● &nbsp;82%</span></div>
+<div class="stories"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="hdr"><div><b>Hi, Aram</b><small>Komitas Ave, Arabkir · Tue, Nov 10</small></div><div class="avatar">AH</div></div>
+<div class="card">
+ <div class="row"><span class="chip">● URGENT</span><span class="by">by 11:00</span><span class="step">1 of 8</span></div>
+ <div class="glow"><span class="emo">🥚</span></div>
+ <div class="name"><h1>Eggs (10-pack)</h1><p>EGG-010 · Check and fill the shelf</p></div>
+ <div class="loc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Aisle 3 · Fridge 2 · Shelf B</div>
+ <div class="tiles"><div class="low"><b>9</b><i>On shelf</i></div><div><b>40</b><i>In backroom</i></div><div class="sug"><b>30</b><i>Suggested to add</i></div></div>
+ <div class="why"><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>9 of today's online orders include it</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>May run out by 11:00</div></div>
+</div>
+<div class="btns">
+ <div class="b undo"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>Undo</div>
+ <div class="b cant"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Couldn't do</div>
+ <div class="b later"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>Later</div>
+ <div class="b done"><span><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 6 9 17l-5-5"/></svg></span>Done</div>
+</div>
+<div class="tabs"><div class="on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg>Tasks</div><div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg>History</div><div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Me</div></div><div class="overlay"></div><div class="sheet"><div class="sheetbox"><div class="grip"></div>
+<div class="mini"><div class="e">🥚</div><div><b>Eggs (10-pack)</b><small>Aisle 3 · Fridge 2 · Shelf B</small></div></div>
+<h2>Why couldn't you do it?</h2><p style="font-size:13px;color:#7A7F93;margin-bottom:8px">Pick a reason. Your manager will see it.</p>
+<div class="rlist"><div class="r sel"><span class="rd"></span>No stock in the backroom</div><div class="r"><span class="rd"></span>The shelf is already full</div><div class="r"><span class="rd"></span>Can't find the product</div><div class="r"><span class="rd"></span>Shelf blocked or being cleaned</div><div class="r"><span class="rd"></span>Damaged or expired</div><div class="r"><span class="rd"></span>Not enough time</div><div class="r"><span class="rd"></span>Other reason</div></div>
+<div class="actions"><div class="ghost">Cancel</div><div class="main red">Confirm</div></div></div></div></div></div></body></html>

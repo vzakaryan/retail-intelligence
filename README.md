@@ -5,24 +5,31 @@ for supermarket store managers and head office (Yerevan, 12 stores). It suggests
 what to refill, order and mark down; people stay in control and work as they do
 today. All data is mocked — there is no backend.
 
+This repo holds **two separate apps** (npm workspaces):
+
+| App | Folder | For | URL (local) |
+|---|---|---|---|
+| Manager web demo | `apps/manager-web/` | Store manager / head office dashboards | http://localhost:5173/retail-intelligence/ |
+| Shelf Assistant mobile app (prototype) | `apps/stocker-app/` | Shelf stocker: swipe through shelf tasks | http://localhost:5174/retail-intelligence/stocker/ |
+
 ## Run locally
 
 ```bash
-npm install
-npm run dev
+npm install            # once, installs both apps
+npm run dev:manager    # manager web demo
+npm run dev:stocker    # stocker app
 ```
 
-Open http://localhost:5173/retail-intelligence/
-
-Other commands: `npm run build` (type-check + production build into `dist/`),
-`npm run preview` (serve the build).
+Other commands: `npm run build` (type-check + production build of both apps into
+each app's `dist/`), `npm run typecheck`.
 
 ## Deploy
 
 Every push to `main` builds and publishes the site to GitHub Pages
 (`.github/workflows/deploy.yml`). In the repo settings, **Pages → Source** must
 be set to **GitHub Actions**. The site is served at
-`https://vzakaryan.github.io/retail-intelligence/`.
+`https://vzakaryan.github.io/retail-intelligence/` (manager demo) and
+`https://vzakaryan.github.io/retail-intelligence/stocker/` (stocker app).
 
 ## Stack
 
@@ -32,7 +39,13 @@ react-i18next · Recharts · Lucide icons · Inter / Noto Sans Armenian fonts.
 ## Project layout
 
 ```
-src/
+apps/
+  stocker-app/    mobile-first stocker prototype (own src/, data, i18n)
+  manager-web/    the manager demo, laid out like this:
+```
+
+```
+apps/manager-web/src/
   app/            navigation config, demo state (selected store), scope hook
   components/
     layout/       sidebar, top bar, store selector, app layout
@@ -41,6 +54,7 @@ src/
   i18n/           i18next setup + locales/en.json (hy.json for Armenian, later)
   lib/            locale-aware formatters, helpers
   pages/          one component per screen
+docs/brand/       logo: original PNG + traced SVG versions
 docs/design-references/
   approved/       approved target designs (PNG + HTML mockup source)
   original/       the client's original inspiration screenshots

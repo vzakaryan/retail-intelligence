@@ -1,5 +1,6 @@
 import { NavLink } from "react-router";
-import { ShoppingCart, X } from "lucide-react";
+import { X } from "lucide-react";
+import { Logo } from "@/components/ui/Logo";
 import { useTranslation } from "react-i18next";
 import { FOOTER_NAV, NAV, type NavItem } from "@/app/navigation";
 import { SHOW_MVP_LABEL, pageOn } from "@/app/features";
@@ -38,9 +39,7 @@ export function Sidebar({ open, onClose }: Props) {
         }`}
       >
         <div className="flex items-center gap-2.5 px-2 pb-[18px]">
-          <div className="grid size-9 place-items-center rounded-ctl bg-primary text-white">
-            <ShoppingCart className="size-5" />
-          </div>
+          <Logo size={38} className="shrink-0" />
           <div className="min-w-0">
             <div className="text-[15px] font-bold leading-tight">{t("app.name")}</div>
             <div className="flex flex-wrap items-center gap-x-1.5 text-xs text-muted">

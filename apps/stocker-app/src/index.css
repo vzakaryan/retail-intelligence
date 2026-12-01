@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/* Design tokens — same as the manager demo (apps/manager-web/src/index.css) */
+@theme {
+  --font-sans: "Inter", "Noto Sans Armenian", system-ui, sans-serif;
+
+  --color-primary: #5b3fe0;
+  --color-primary-600: #4c32c9;
+  --color-primary-50: #f3f0fe;
+  --color-primary-100: #e6e0fd;
+  --color-primary-200: #cfc4fb;
+
+  --color-ink: #151827;
+  --color-ink-2: #464b5e;
+  --color-muted: #7a7f93;
+  --color-faint: #b3b6c4;
+  --color-line: #eceaf5;
+  --color-canvas: #f5f4fb;
+  --color-subtle: #f6f5fb;
+  --color-tint: #f3f2f8;
+
+  /* Blend A accent (from the "Night shift" mockup): Done + suggested only */
+  --color-lime: #c8f25a;
+  --color-lime-ink: #1c2608;
+  --color-lime-soft: #eef9cc;
+  --color-lime-dark: #3f5113;
+
+  --color-good: #138a4b;
+  --color-good-bg: #e7f6ee;
+  --color-bad: #e5484d;
+  --color-bad-bg: #fdeded;
+  --color-warn: #c77d00;
+  --color-amber: #f0a020;
+  --color-warn-bg: #fef4e3;
+  --color-info: #2563eb;
+  --color-info-bg: #eaf1fe;
+  --color-neutral-bg: #f0f0f5;
+
+  --radius-card: 30px;
+  --radius-ctl: 16px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-[#dedee8] text-ink font-sans text-[15px] antialiased;
+    line-height: 1.45;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* The card being swiped must not scroll the page */
+.swipe-card {
+  container-type: size;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.sheet-in { animation: sheet-in 0.26s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.fade-in { animation: fade-in 0.2s ease-out; }
+.toast-in { animation: toast-in 0.2s ease-out; }
+
+/* A card that was just answered flies off the screen from where it was */
+@keyframes exit-right {
+  from { transform: translate(var(--fx), var(--fy)) rotate(var(--fr)); opacity: 1; }
+  to { transform: translate(560px, var(--fy)) rotate(22deg); opacity: 0; }
+}
+@keyframes exit-left {
+  from { transform: translate(var(--fx), var(--fy)) rotate(var(--fr)); opacity: 1; }
+  to { transform: translate(-560px, var(--fy)) rotate(-22deg); opacity: 0; }
+}
+@keyframes exit-up {
+  from { transform: translate(var(--fx), var(--fy)) rotate(var(--fr)); opacity: 1; }
+  to { transform: translate(var(--fx), -640px) rotate(var(--fr)); opacity: 0; }
+}
+.exit-right { animation: exit-right 0.34s ease-in forwards; }
+.exit-left { animation: exit-left 0.34s ease-in forwards; }
+.exit-up { animation: exit-up 0.34s ease-in forwards; }
+
+/* Short phone screens: the card content gets smaller instead of overflowing.
+   Sizes are the card's content box (card height minus padding). */
+@container (max-height: 440px) {
+  .c-body { gap: 9px; }
+  .c-glow { height: 84px; }
+  .c-emoji { font-size: 54px; }
+  .c-name { font-size: 22px; }
+  .c-sku { display: none; }
+  .c-why-extra { display: none; }
+}
+@container (max-height: 340px) {
+  .c-body { gap: 7px; }
+  .c-glow { height: 60px; }
+  .c-emoji { font-size: 40px; }
+  .c-name { font-size: 19px; }
+  .c-tile { padding-top: 8px; padding-bottom: 7px; }
+  .c-stat-num { font-size: 22px; }
+  .c-why li { font-size: 12px; line-height: 1.3; }
+}
+@container (max-height: 270px) {
+  .c-why { display: none; }
+}

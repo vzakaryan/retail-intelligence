@@ -114,13 +114,21 @@ assumes automation they don't have.
 | Tech stack | React 19 + TS + Vite 7, Tailwind 4, React Router 7 (hash), react-i18next, Recharts, Lucide | **Agreed 2026-11-10** |
 | Client name / branding | — | TBD |
 | Target design | `docs/design-references/approved/` (18 screens) | **Approved 2026-11-10** |
+| Repo layout | Two separate apps in `apps/manager-web/` and `apps/stocker-app/` (npm workspaces) | **Done 2026-12-01** |
 | Language | English + Armenian, EN / Հայ switch in the top bar (remembered per browser) | **Done 2026-11-10** |
 
 ## Codebase (how the app is built)
 
-- Run: `npm install && npm run dev` → http://localhost:5173/retail-intelligence/ ·
-  `npm run build` type-checks and builds to `dist/`. Deploy: push to `main` →
-  `.github/workflows/deploy.yml` → GitHub Pages (`base: /retail-intelligence/`).
+- **Two apps, two folders (npm workspaces, since Step 24):** `apps/manager-web/` (the
+  web demo described below) and `apps/stocker-app/` (the stocker mobile prototype, see
+  "Stocker app"). They share no code on purpose. **Every `src/...` path in this section
+  is relative to `apps/manager-web/`.** `docs/` stays at the repo root.
+- Run: `npm install` (root, once) then `npm run dev:manager` →
+  http://localhost:5173/retail-intelligence/ or `npm run dev:stocker` →
+  http://localhost:5174/retail-intelligence/stocker/. `npm run build` type-checks and
+  builds both (each into its own `dist/`). Deploy: push to `main` →
+  `.github/workflows/deploy.yml` builds both and publishes one Pages site: manager at
+  `/retail-intelligence/`, stocker at `/retail-intelligence/stocker/`.
 - Pinned to stable majors on purpose (Vite 7, React Router 7, TS 5.9, i18next 25,
   lucide-react 0.x) — newer majors exist but are avoided for demo stability.
 - **`src/app/features.ts` — MVP switches.** The deployed demo shows only the MVP
@@ -142,6 +150,99 @@ assumes automation they don't have.
 - Design tokens live in `src/index.css` (`@theme`), copied from
   `docs/design-references/approved/src/styles.css`.
 - Pages not built yet render `src/pages/PlaceholderPage.tsx`.
+
+## Stocker app (new client direction, Step 24)
+
+**Name (chosen by the user, 2026-12-01): "Retail Intelligence" + product line
+"Shelf Assistant" / «Դարակների օգնական».** The brand name is never translated; the
+product line is (`login.title` / `login.product`). Browser tab:
+"Retail Intelligence · Shelf Assistant". In prose and code comments it may still be called
+"the stocker app" (folder `apps/stocker-app/`).
+
+**Logo (from the user, 2026-12-01):** purple price tag with a white "R" and a tag hole,
+colour **#4A2AEB** (logo only; the app's primary stays #5B3FE0). The user's PNG is
+`docs/brand/logo-original.png`; the traced vector is `docs/brand/logo.svg` (+
+`logo-white.svg` for dark backgrounds, `logo-512.png`). In the app: `src/components/Logo.tsx`
+(same paths; login screen, tablet side rail, profile footer). App icons in
+`apps/stocker-app/public/`: `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` (180,
+white background), `icon-192/512.png`, `icon-maskable-512.png` (Android, logo inside the
+safe zone), and `manifest.webmanifest` ("Shelf Assistant" on the home screen, standalone).
+
+The client asked for **a mobile app that only shows tasks to the person who fills the
+shelves**, with a **personal login**. When the backend decides a shelf needs checking, a
+task card arrives; the stocker swipes it like a dating app. Prototype in
+`apps/stocker-app/` (mock data only, same Komitas Ave world and products as the manager
+demo). On a real phone or tablet it fills the screen; on a computer it sits in a
+**phone or tablet frame** with a Phone / Tablet switch above it (`DeviceFrame`,
+remembered in `ri-stocker-frame`). The frame is a CSS size container: layouts switch to
+the tablet version at ≥768px frame width with Tailwind `@3xl:` classes (tab bar → side
+rail, second column). Never use `@3xl:` inside the swipe card (it is its own container).
+
+- **Login:** employee ID + PIN. The ID decides the view: **1042 = Aram H., shelf stocker**
+  (`STOCKER`, `src/data/tasks.ts`), **2001 = Anna M., store manager** (`MANAGER`,
+  `src/data/team.ts`); demo chips on the login screen fill them in. **The demo always
+  opens on the login page** (user's choice, 2026-12-01) so the client sees the logo and
+  picks a role; nothing about the session is stored. The real app would be a one-time
+  login like Instagram — the "you stay signed in" lines on the login and profile screens
+  describe that promise.
+- **Swipe right / Done button → quantity sheet:** how many units went on the shelf.
+  The number starts at the system's **suggestion** (labelled "Suggested: N", editable,
+  "Use suggested" chip); 0 is not allowed (use Couldn't do). A soft note shows when the
+  entered number is above the backroom count.
+- **Swipe left / Couldn't do button → reason sheet:** common reasons (no stock in the
+  backroom, shelf already full, can't find the product, shelf blocked, damaged/expired,
+  not enough time) or "Other" with free text. Wording is "Couldn't do", not "Won't do"
+  (no blame; the task is personal and logged).
+- **Swipe up / Later button:** card goes to the end of the list, marked "Postponed"
+  (not in the user's original idea; added so a busy person doesn't have to lie).
+- **Undo** (button, toast, desktop keys Backspace/Z) and visible Done / Couldn't do /
+  Later buttons next to the swipe (gloves, one hand, accessibility). Desktop keys:
+  ← → ↑.
+- Tabs: **Tasks** (card stack, progress, empty state with day stats), **History**
+  (outcomes with qty vs suggested or reason, Reopen), **Me** (profile, EN/Հայ, demo
+  tools: send a new task, start the day again, sign out).
+- Each card shows: urgency + "by HH:MM", product, SKU, location (aisle + spot), on shelf /
+  in backroom / suggested to add, and "why now" lines (online orders, runs out by,
+  selling faster, promotion, "system shows 0 in backroom"). The cola task shows a
+  stale-stock case (backroom 0) on purpose.
+- Armenian is the default; same i18n pattern (`src/i18n/locales/en.json` + `hy.json`,
+  every new string in both).
+- **Design = "Blend A" (approved 2026-12-01):** Night shift layout (story-style progress
+  bar, big emoji with purple glow, big numbers, glowing lime Done, big quantity number)
+  on the light purple app. Purple = the app; **lime (`--color-lime` #C8F25A) only for Done
+  and "suggested"**; red = couldn't do / overdue, amber = later. Card radius 30px.
+  Mockups: `docs/design-proposals/stocker/v5a-blend-light.png` (+ `m1-manager-view`,
+  `t1-tablet`); rejected options v1–v4 and v5b are in the same folder.
+- **Manager view (same app):** tabs **Team · Alerts · Me**.
+  - Team today: "Needs your attention" (top 3 alerts), team totals (tasks done, done on
+    time, couldn't do), people worst first with stacked progress bars; tap → person page
+    (tablet: list and person side by side).
+  - Person: Call / Send reminder, done · couldn't · overdue · on-time %, today's tasks
+    (added vs suggested, reason, "N min late"), weekly on-time bars vs team average 85%.
+  - Alerts: Open / Resolved; rules in `src/app/useTeam.ts`: **overdue** (open past its
+    time; manager "now" = `MANAGER_NOW` 12:40), **not started** (didn't open the app),
+    **same product couldn't-do twice** (likely wrong stock count). Actions: Remind
+    (Aram then sees a banner in his app), Call, **Reassign** (moves the tasks; the new
+    person gets them as urgent, due in 30 min, "Your manager gave you this task"), Mark as
+    checked. Plus "Why tasks weren't done · this week".
+  - **Live link:** all state is shared (`StockerContext`), so what you do as Aram shows
+    for Anna after Sign out → Sign in (Aram's row is marked LIVE), and tasks reassigned
+    to Aram appear in his card stack. Other people (Lilit K., Tigran A., Gor M., Mane S.)
+    are static mock data in `src/data/team.ts`. Team task ids are `lk-1`, `ta-1`, …;
+    Aram's are `t1`…`t8` and `n1`… — **keep task ids unique across people**.
+  - On-time % = tasks done by their time ÷ tasks due by now (couldn't-do excluded).
+- **Decided by the user (2026-12-01):**
+  - **Manager uses the same app.** When a store manager logs in, the UI switches to a
+    manager view: **alerts** when a person didn't do their work (overdue / not started /
+    repeated "couldn't do"), and **performance + done tasks for each person** who fills
+    shelves. (The manager web demo in `apps/manager-web/` stays as it is.)
+  - **Devices: personal phones (Android or iOS) or tablets** — the layout must work on
+    both; no shared handhelds.
+  - **Design direction:** Night shift (v1) but lighter → **Blend A** (built, see above).
+- **Not decided / not built:** how tasks are assigned between several stockers, whether
+  a manager reviews tasks before they go out, offline use, photo proof. What the backend
+  knows is only as good as the client's data (daily sales, no shelf-level stock), so a
+  task really means "probably empty, go look".
 
 ## Language / i18n
 
@@ -601,3 +702,36 @@ top nav was replaced by a sidebar).
     because the demo clock is 11:00 and picking starts at 12:00. My store today's online
     card is unchanged. Needs the client's delivered online orders with missing items
     (add to data requirements).
+- **Step 23 (2026-11-26): Client colours tried and rejected.** The user asked to try the
+  client's logo colours (green `#1E7842`, red `#DC0023`) in the demo and the deck. A green
+  theme and a green copy of the Armenian deck were built, and the user **preferred the
+  current purple look**. The theme code was removed (never deployed); keep purple. The
+  Armenian deck stays simplified (shorter text, no all-caps headers, 2×2 card grids).
+- **Step 24 (2026-12-01): New client direction — stocker mobile app (prototype).** After
+  talking to the client, they want a mobile app that shows tasks only to the shelf
+  stocker (personal one-time login), swiped like a dating app: done → enter quantity,
+  couldn't do → pick or write a reason. Agreed: Undo + visible buttons, a third "Later"
+  option, "Couldn't do" wording, quantity prefilled **as a suggestion**. Repo split into
+  `apps/manager-web/` (existing demo, moved unchanged with `git mv`) and
+  `apps/stocker-app/` (new); root `package.json` now has npm workspaces
+  (`dev:manager`, `dev:stocker`, `build`, `typecheck`); deploy workflow publishes both
+  (stocker under `/stocker/`); `.claude/launch.json` has both dev servers. Built the
+  prototype end to end (login, swipe stack, quantity and reason sheets, history,
+  profile, Armenian + English) and verified in the browser at phone and desktop sizes.
+  Not committed or deployed yet.
+- **Step 25 (2026-12-01): Stocker app redesign + manager view + tablets.** User found the
+  first design weak. Round 1: four directions (`docs/design-proposals/stocker/v1–v4`);
+  user liked **v1 Night shift** but asked for lighter colours blended with the current
+  app. Round 2: Blend A (light) / Blend B (dark card), manager view and tablet mockups;
+  user picked **Blend A**. Built: Blend A styling everywhere, role from login (stocker /
+  manager), manager Team / Person / Alerts screens with Remind / Call / Reassign / Mark as
+  checked, live link between the two roles, tablet layouts (side rail, two columns,
+  "Up next" list), Phone / Tablet frame switch on desktop, all text in EN + HY. Verified
+  in the browser: phone and tablet frames, a touch phone without frame, both roles,
+  swipe, reassign to Aram, Armenian. Not committed or deployed yet.
+- **Step 26 (2026-12-01): Name and logo.** Named **Retail Intelligence · Shelf Assistant**
+  («Դարակների օգնական»). User's logo traced to SVG and checked against the original by
+  overlay; favicon, iOS / Android icons and web manifest added, so "Add to Home Screen"
+  shows the logo and "Shelf Assistant". The demo now always opens on the login page
+  (no stored session). Manager web demo: logo in the sidebar (its own copy,
+  `src/components/ui/Logo.tsx`), favicon and iPhone icon from the same files.

@@ -1,0 +1,157 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Manager view · same app</title><style>@font-face{font-family:Inter;font-weight:400;src:url(../../../../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:500;src:url(../../../../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2)}@font-face{font-family:Inter;font-weight:600;src:url(../../../../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}@font-face{font-family:Inter;font-weight:700;src:url(../../../../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}@font-face{font-family:Inter;font-weight:800;src:url(../../../../node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#dedee8;padding:30px 32px 34px;width:1290px;-webkit-font-smoothing:antialiased}
+.title{margin-bottom:20px}.title h1{font-size:26px;font-weight:800;color:#151827}.title p{font-size:15px;color:#555a6e;margin-top:4px;max-width:1220px}
+.row3{display:flex;gap:28px;align-items:flex-start}
+.phone{width:390px;height:844px;border:8px solid #101114;border-radius:50px;overflow:hidden;position:relative;display:flex;flex-direction:column;flex:none}
+.tablet{width:1180px;height:820px;border:12px solid #101114;border-radius:36px;overflow:hidden;position:relative;display:flex;flex:none}
+.overlay{position:absolute;inset:0;z-index:5;background:rgba(21,24,39,.38)}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:6}
+.cap{font-size:13px;font-weight:700;color:#555a6e;margin:10px 0 0 6px}
+
+.a{background:#F5F4FB;color:#151827}
+.sb{height:46px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 28px 6px;font-size:14px;font-weight:600;flex:none}
+.stories{display:flex;gap:4px;padding:10px 20px 0}.stories i{flex:1;height:4px;border-radius:2px;background:#E2DFF0}.stories i.on{background:#5B3FE0}
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 12px;flex:none}
+.hdr b{font-size:22px;font-weight:800;display:block;letter-spacing:-.01em}.hdr small{color:#7A7F93;font-size:13px}
+.avatar{width:40px;height:40px;border-radius:50%;background:#EDE9FD;display:grid;place-items:center;font-weight:800;color:#5B3FE0;font-size:14px;flex:none}
+.card{margin:0 14px;flex:1;border-radius:30px;background:#fff;border:1px solid #ECEAF5;box-shadow:0 18px 40px rgba(60,40,150,.10);padding:18px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:10px}
+.chip{background:#FDECEC;color:#D63B3B;font-weight:800;font-size:12px;padding:6px 11px;border-radius:99px;letter-spacing:.04em}
+.by{font-weight:700;font-size:14px;color:#464B5E}.step{margin-left:auto;font-size:12px;color:#7A7F93;font-weight:600}
+.glow{align-self:center;width:156px;height:118px;display:grid;place-items:center;background:radial-gradient(closest-side,rgba(91,63,224,.16),transparent)}
+.emo{font-size:76px}
+.name{text-align:center}.name h1{font-size:28px;font-weight:800;letter-spacing:-.01em}.name p{font-size:12px;color:#7A7F93;margin-top:3px}
+.loc{display:flex;gap:8px;align-items:center;justify-content:center;background:#F6F5FB;border-radius:14px;padding:11px;font-weight:700;font-size:14px;color:#2E3245}.loc svg{color:#5B3FE0}
+.tiles{display:flex;gap:8px}.tiles div{flex:1;background:#F6F5FB;border-radius:16px;padding:12px 4px 10px;text-align:center}
+.tiles b{display:block;font-size:30px;font-weight:800;line-height:1}.tiles i{display:block;font-style:normal;font-size:11px;color:#7A7F93;margin-top:6px;font-weight:600}
+.tiles .low b{color:#D63B3B}.tiles .sug{background:#C8F25A}.tiles .sug b{color:#1C2608}.tiles .sug i{color:#3F5113}
+.why{font-size:13px;color:#464B5E;display:flex;flex-direction:column;gap:6px;padding:2px 4px}.why div{display:flex;gap:8px;align-items:flex-start;line-height:1.3}.why svg{color:#8B80E8;margin-top:1px}
+.btns{display:flex;justify-content:center;align-items:flex-end;gap:14px;padding:16px 12px 12px;flex:none}
+.b{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#464B5E;width:76px}
+.b span{display:grid;place-items:center;border-radius:50%;background:#fff}
+.b.undo span{width:48px;height:48px;border:1.5px solid #E4E1F0;color:#7A7F93}
+.b.cant span{width:66px;height:66px;border:2px solid #E5484D;color:#E5484D}
+.b.later span{width:50px;height:50px;border:2px solid #F0A020;color:#C77D00}
+.b.done span{width:78px;height:78px;background:#C8F25A;color:#1C2608;box-shadow:0 10px 26px rgba(140,190,20,.45)}
+.tabs{display:flex;border-top:1px solid #ECEAF5;padding:10px 0 20px;background:#fff;flex:none}
+.tabs div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#9A9EB0;position:relative}.tabs .on{color:#5B3FE0}
+.tabs em{position:absolute;top:-4px;left:calc(50% + 6px);background:#E5484D;color:#fff;font-style:normal;font-size:10px;font-weight:800;border-radius:99px;padding:1px 6px}
+.sheetbox{background:#fff;border-radius:32px 32px 0 0;padding:12px 22px 28px}
+.grip{width:40px;height:5px;border-radius:3px;background:#E2DFF0;margin:0 auto 16px}
+.mini{display:flex;gap:12px;align-items:center}.mini .e{width:48px;height:48px;border-radius:15px;background:#F3F0FE;display:grid;place-items:center;font-size:26px}
+.mini b{font-size:15px;display:block}.mini small{font-size:12px;color:#7A7F93}
+h2{font-size:22px;font-weight:800;margin:18px 0 6px;letter-spacing:-.01em}
+.stepper{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+.stepper .c{width:58px;height:58px;border-radius:50%;background:#F3F0FE;display:grid;place-items:center;color:#5B3FE0}
+.stepper .n{font-size:84px;font-weight:800;color:#5B3FE0;min-width:130px;text-align:center;line-height:1;letter-spacing:-.03em}
+.sugrow{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.pill{border-radius:99px;padding:7px 13px;font-size:13px;font-weight:700;background:#EEF9CC;color:#3F5113}.pill.o{background:none;border:1.5px solid #E2DFF0;color:#464B5E}
+.note{text-align:center;font-size:12px;color:#7A7F93;margin-top:10px}
+.actions{display:flex;gap:10px;margin-top:20px}.actions div{height:56px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:16px}
+.ghost{flex:1;background:#F3F2F8;color:#464B5E}.main{flex:2.3;background:#C8F25A;color:#1C2608}.main.red{background:#E5484D;color:#fff}
+.rlist{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.r{display:flex;align-items:center;gap:12px;background:#F7F6FB;border:1.5px solid transparent;border-radius:16px;padding:0 14px;height:50px;font-size:15px;font-weight:600}
+.r .rd{width:22px;height:22px;border-radius:50%;border:2px solid #C9C6DA;background:#fff}
+.r.sel{border-color:#E5484D;background:#FDECEC;color:#B4282D}.r.sel .rd{border-color:#E5484D;background:#E5484D;box-shadow:inset 0 0 0 4px #FDECEC}
+
+/* B = "in the middle": dark Night-shift card on the light screen */
+.bb .card{background:linear-gradient(180deg,#2B2655,#1C1937);border-color:#332D62;color:#F3F2FA;box-shadow:0 20px 44px rgba(40,25,110,.30)}
+.bb .loc,.bb .tiles div{background:rgba(255,255,255,.08);color:#E6E4F5}.bb .loc svg{color:#C8F25A}
+.bb .tiles .sug{background:#C8F25A}.bb .tiles i{color:#A9A4CC}.bb .tiles .low b{color:#FF8A8E}
+.bb .name p,.bb .step{color:#A9A4CC}.bb .why{color:#D3CFEA}.bb .why svg{color:#A9A4CC}
+.bb .chip{background:rgba(229,72,77,.22);color:#FF9A9E}.bb .by{color:#E6E4F5}
+.bb .glow{background:radial-gradient(closest-side,rgba(200,242,90,.24),transparent)}
+
+/* ---------------- manager view ---------------- */
+.scroll{flex:1;overflow:hidden;padding:0 16px}
+.seg{display:flex;background:#ECEAF5;border-radius:12px;padding:3px;margin:0 0 14px}.seg div{flex:1;text-align:center;font-size:13px;font-weight:700;color:#7A7F93;padding:7px 0;border-radius:10px}.seg .on{background:#fff;color:#151827;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sec{font-size:12px;font-weight:800;letter-spacing:.06em;color:#7A7F93;text-transform:uppercase;margin:4px 4px 8px;display:flex;justify-content:space-between}
+.alert{display:flex;gap:12px;background:#fff;border:1px solid #ECEAF5;border-radius:18px;padding:12px;margin-bottom:8px;align-items:center}
+.alert .ai{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.alert b{font-size:14px;display:block;line-height:1.25}.alert small{font-size:12px;color:#7A7F93;display:block;margin-top:2px;line-height:1.3}
+.alert .act{margin-left:auto;flex:none;font-size:12px;font-weight:800;color:#5B3FE0;background:#F3F0FE;padding:7px 11px;border-radius:99px}
+.red .ai{background:#FDECEC;color:#D63B3B}.amb .ai{background:#FFF3DD;color:#C77D00}.gry .ai{background:#F0F0F5;color:#7A7F93}
+.red{border-left:4px solid #E5484D}.amb{border-left:4px solid #F0A020}.gry{border-left:4px solid #B3B6C4}
+.kpis{display:flex;gap:8px;margin:6px 0 16px}.kpis div{flex:1;background:#fff;border:1px solid #ECEAF5;border-radius:16px;padding:11px 10px}
+.kpis b{font-size:22px;font-weight:800;display:block;line-height:1.1}.kpis b small{font-size:13px;color:#7A7F93;font-weight:700}.kpis i{font-style:normal;font-size:11px;color:#7A7F93;font-weight:600}
+.kpis .good b{color:#138A4B}
+.person{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #ECEAF5;border-radius:18px;padding:11px 12px;margin-bottom:8px}
+.pa{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+.person .pm{flex:1;min-width:0}.person b{font-size:14px}.person .pb{height:6px;border-radius:3px;background:#EEEDF5;margin-top:7px;overflow:hidden;display:flex}
+.person .pb i{display:block;height:100%}.person .pb .d{background:#5B3FE0}.person .pb .c{background:#F0A020}.person .pb .o{background:#E5484D}
+.person .num{font-size:12px;color:#7A7F93;font-weight:600;margin-top:5px}
+.st{font-size:11px;font-weight:800;padding:5px 9px;border-radius:99px;flex:none}
+.st.ok{background:#E7F6EE;color:#138A4B}.st.bad{background:#FDECEC;color:#D63B3B}.st.idle{background:#F0F0F5;color:#7A7F93}.st.warn{background:#FFF3DD;color:#B86A05}
+.back{display:flex;align-items:center;gap:4px;color:#5B3FE0;font-weight:700;font-size:14px;padding:10px 14px 0}
+.prof{display:flex;gap:14px;align-items:center;padding:12px 20px 14px}.prof .pa{width:56px;height:56px;font-size:18px}
+.prof b{font-size:22px;font-weight:800;display:block}.prof small{font-size:13px;color:#7A7F93}
+.pbtns{display:flex;gap:8px;padding:0 16px 14px}.pbtns div{flex:1;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:14px}
+.pbtns .o{background:#fff;border:1.5px solid #E2DFF0;color:#2E3245}.pbtns .p{background:#5B3FE0;color:#fff}
+.k4{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}.k4 div{background:#fff;border:1px solid #ECEAF5;border-radius:14px;padding:9px 4px;text-align:center}
+.k4 b{font-size:21px;font-weight:800;display:block;line-height:1.1}.k4 i{font-style:normal;font-size:10.5px;color:#7A7F93;font-weight:700}
+.k4 .kr b{color:#D63B3B}.k4 .w b{color:#C77D00}.k4 .g b{color:#138A4B}
+.tl{background:#fff;border:1px solid #ECEAF5;border-radius:18px;padding:4px 12px;margin-bottom:14px}
+.tr{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #F0EFF6}.tr:last-child{border:none}
+.tr .ti{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
+.tr .ti.d{background:#EEF9CC;color:#3F5113}.tr .ti.c{background:#FFF3DD;color:#C77D00}.tr .ti.o{background:#FDECEC;color:#D63B3B}
+.tr .tm{flex:1;min-width:0}.tr b{font-size:13.5px;display:block}.tr small{font-size:12px;color:#7A7F93}.tr small.o{color:#D63B3B;font-weight:700}
+.tr .t{font-size:12px;color:#7A7F93;font-weight:600;flex:none}
+.chart{background:#fff;border:1px solid #ECEAF5;border-radius:18px;padding:12px 14px}
+.chart h3{font-size:13px;font-weight:800}.chart p{font-size:11.5px;color:#7A7F93}
+.bars{display:flex;gap:14px;align-items:flex-end;height:112px;margin-top:20px;position:relative}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#464B5E}
+.bars i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:#CFC4FB}.bars .last i{background:#E5484D}
+.bars .avg{position:absolute;left:0;right:0;border-top:2px dashed #138A4B}
+.bars .avg span{position:absolute;right:0;top:-17px;font-size:10px;color:#138A4B;font-weight:800}
+.reasons{background:#fff;border:1px solid #ECEAF5;border-radius:18px;padding:12px 14px}
+.rr{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;margin-top:8px}.rr span{flex:1}.rr i{display:block;height:8px;border-radius:4px;background:#F0A020}.rr b{width:20px;text-align:right}
+
+</style></head><body><div class="title"><h1>Manager view · same app</h1><p>Anna M. (store manager) logs in to the same app and gets a manager view: alerts when someone didn't do their work, everyone's progress today, and each person's done tasks and on-time trend. Same light blend as Blend A.</p></div><div class="row3"><div><div class="phone a"><div class="sb"><span>12:40</span><span>●●● &nbsp;82%</span></div>
+<div class="hdr"><div><b>Team today</b><small>Komitas Ave, Arabkir · Tue, Nov 10</small></div><div class="avatar">AM</div></div>
+<div class="scroll">
+<div class="seg"><div class="on">Today</div><div>This week</div><div>4 weeks</div></div>
+<div class="sec"><span>Needs your attention</span><span style="color:#D63B3B">3</span></div>
+
+<div class="alert red"><div class="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><b>Lilit K. · 3 tasks overdue</b><small>Cola, Sour cream, Lavash · up to 40 min late</small></div><span class="act">Remind</span></div>
+<div class="alert gry"><div class="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M8 15h8M9 9h.01M15 9h.01"/></svg></div><div><b>Tigran A. hasn't started</b><small>Shift began 09:00 · 6 tasks waiting</small></div><span class="act">Call</span></div>
+<div class="alert amb"><div class="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></div><div><b>Milk 3.2%: couldn't do twice</b><small>Gor M. · “No stock in the backroom”</small></div><span class="act">View</span></div>
+<div class="kpis"><div><b>28<small> / 42</small></b><i>Tasks done</i></div><div class="good"><b>86%</b><i>Done on time</i></div><div><b>4</b><i>Couldn't do</i></div></div>
+<div class="sec"><span>People · 5 on shift</span><span>Worst first</span></div>
+<div class="person"><div class="pa" style="background:#FDECEC;color:#D63B3B">LK</div><div class="pm"><b>Lilit K.</b>
+<div class="pb"><i class="d" style="width:50%"></i><i class="c" style="width:12%"></i><i class="o" style="width:38%"></i></div>
+<div class="num">4 of 8 done · 1 couldn’t · 3 overdue</div></div><span class="st bad">3 overdue</span></div><div class="person"><div class="pa" style="background:#F0F0F5;color:#7A7F93">TA</div><div class="pm"><b>Tigran A.</b>
+<div class="pb"><i class="d" style="width:0%"></i><i class="c" style="width:0%"></i><i class="o" style="width:0%"></i></div>
+<div class="num">0 of 6 done</div></div><span class="st idle">Not started</span></div><div class="person"><div class="pa" style="background:#FFF3DD;color:#B86A05">GM</div><div class="pm"><b>Gor M.</b>
+<div class="pb"><i class="d" style="width:67%"></i><i class="c" style="width:22%"></i><i class="o" style="width:0%"></i></div>
+<div class="num">6 of 9 done · 2 couldn’t</div></div><span class="st warn">2 couldn't do</span></div><div class="person"><div class="pa" style="background:#EDE9FD;color:#5B3FE0">AH</div><div class="pm"><b>Aram H.</b>
+<div class="pb"><i class="d" style="width:88%"></i><i class="c" style="width:12%"></i><i class="o" style="width:0%"></i></div>
+<div class="num">7 of 8 done · 1 couldn’t</div></div><span class="st ok">On track</span></div><div class="person"><div class="pa" style="background:#E7F6EE;color:#138A4B">MS</div><div class="pm"><b>Mane S.</b>
+<div class="pb"><i class="d" style="width:100%"></i><i class="c" style="width:0%"></i><i class="o" style="width:0%"></i></div>
+<div class="num">11 of 11 done</div></div><span class="st ok">All done</span></div>
+</div><div class="tabs"><div class="on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Team</div><div class=""><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Alerts<em>3</em></div><div class=""><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Me</div></div></div><div class="cap">1 · Team today (manager home)</div></div><div><div class="phone a"><div class="sb"><span>12:40</span><span>●●● &nbsp;82%</span></div><div class="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m15 18-6-6 6-6"/></svg>Team</div>
+<div class="prof"><div class="pa" style="background:#FDECEC;color:#D63B3B">LK</div><div><b>Lilit K.</b><small>Shelf stocker · shift 09:00–17:00 · aisles 1–4</small></div></div>
+<div class="pbtns"><div class="o"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call</div><div class="p"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Send reminder</div></div>
+<div class="scroll">
+<div class="k4"><div class="g"><b>4</b><i>Done</i></div><div class="w"><b>1</b><i>Couldn't</i></div><div class="kr"><b>3</b><i>Overdue</i></div><div><b>57%</b><i>On time</i></div></div>
+<div class="sec"><span>Today · 8 tasks</span><span>Reassign</span></div>
+<div class="tl"><div class="tr"><span class="ti d"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 6 9 17l-5-5"/></svg></span><div class="tm"><b>Eggs (10-pack)</b><small class="">Added 30 · suggested 30</small></div><span class="t">09:40</span></div><div class="tr"><span class="ti d"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 6 9 17l-5-5"/></svg></span><div class="tm"><b>Kefir (1L)</b><small class="">Added 18 · suggested 20</small></div><span class="t">10:05</span></div><div class="tr"><span class="ti c"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M18 6 6 18M6 6l12 12"/></svg></span><div class="tm"><b>Milk 1.5% (1L)</b><small class="">“No stock in the backroom”</small></div><span class="t">10:30</span></div><div class="tr"><span class="ti o"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div class="tm"><b>Cola (1.5L)</b><small class="o">Due 12:00 · 40 min late</small></div><span class="t"></span></div><div class="tr"><span class="ti o"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div class="tm"><b>Sour cream (400g)</b><small class="o">Due 12:15 · 25 min late</small></div><span class="t"></span></div><div class="tr"><span class="ti o"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div class="tm"><b>Lavash (pack)</b><small class="o">Due 12:30 · 10 min late</small></div><span class="t"></span></div><div class="tr"><span class="ti d"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 6 9 17l-5-5"/></svg></span><div class="tm"><b>Matsun (500g)</b><small class="">Added 12 · suggested 15</small></div><span class="t">11:10</span></div></div>
+<div class="chart"><h3>Done on time, by week</h3><p>Lilit vs. team average (85%)</p><div class="bars"><span class="avg" style="bottom:88px"><span>Team 85%</span></span><div class="">84%<i style="height:71px"></i>Oct 19</div><div class="">81%<i style="height:69px"></i>Oct 26</div><div class="">72%<i style="height:61px"></i>Nov 2</div><div class="last">57%<i style="height:48px"></i>This wk</div></div></div>
+</div><div class="tabs"><div class="on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Team</div><div class=""><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Alerts<em>3</em></div><div class=""><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Me</div></div></div><div class="cap">2 · One person: today + performance</div></div><div><div class="phone a"><div class="sb"><span>12:40</span><span>●●● &nbsp;82%</span></div>
+<div class="hdr"><div><b>Alerts</b><small>Komitas Ave, Arabkir · Tue, Nov 10</small></div><div class="avatar">AM</div></div>
+<div class="scroll">
+<div class="seg"><div class="on">Open · 3</div><div>Resolved · 7</div></div>
+<div class="alert red" style="align-items:flex-start"><div class="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div style="flex:1"><b>Lilit K. · 3 tasks overdue</b><small>Cola (1.5L) was due 12:00. 4 of today's online orders need it.</small>
+<div style="display:flex;gap:6px;margin-top:9px"><span class="act" style="margin:0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Remind</span><span class="act" style="margin:0;background:#F3F2F8;color:#464B5E"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg> Reassign</span></div></div></div>
+<div class="alert gry" style="align-items:flex-start"><div class="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M8 15h8M9 9h.01M15 9h.01"/></svg></div><div style="flex:1"><b>Tigran A. hasn't opened the app</b><small>Shift began 09:00 · 6 tasks waiting, 2 urgent.</small>
+<div style="display:flex;gap:6px;margin-top:9px"><span class="act" style="margin:0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call</span><span class="act" style="margin:0;background:#F3F2F8;color:#464B5E"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg> Reassign</span></div></div></div>
+<div class="alert amb" style="align-items:flex-start"><div class="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></div><div style="flex:1"><b>Milk 3.2%: couldn't do twice today</b><small>Gor M. at 10:10 and 11:50 · “No stock in the backroom”. The system shows 84 — check the backroom count.</small>
+<div style="display:flex;gap:6px;margin-top:9px"><span class="act" style="margin:0">Mark as checked</span></div></div></div>
+<div class="sec" style="margin-top:14px"><span>Why tasks weren't done · this week</span></div>
+<div class="reasons">
+<div class="rr"><span>No stock in the backroom</span><i style="width:110px"></i><b>9</b></div>
+<div class="rr"><span>Shelf already full</span><i style="width:49px"></i><b>4</b></div>
+<div class="rr"><span>Not enough time</span><i style="width:37px"></i><b>3</b></div>
+<div class="rr"><span>Can't find the product</span><i style="width:24px"></i><b>2</b></div>
+</div>
+</div><div class="tabs"><div class=""><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Team</div><div class="on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Alerts<em>3</em></div><div class=""><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Me</div></div></div><div class="cap">3 · Alerts</div></div></div></body></html>
