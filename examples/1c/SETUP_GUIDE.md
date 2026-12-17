@@ -422,6 +422,43 @@ python get_receipts.py --watch --interval 2
 
 The script first establishes a baseline. While it is running, create a new sale in the same published infobase, for example by running step 9 in another terminal (or via a compatible client connected to the running server). A newly visible or changed posted invoice should appear as `sale.upsert`. Stop with Ctrl+C. This polling script uses an in-memory baseline and full scans, so restart loses that baseline; it is not production change-data capture. Live watch behavior remains to be verified on the original Mac.
 
+### 8.4 Retrieve only the latest receipts or receipts from the last X minutes
+
+The original live receipt experiment queried `Document_SalesInvoice`, selected posted documents, fetched each full document by its GUID, and printed its lines and total using decimal arithmetic. The following two scripts follow that pattern with the existing read-only Python connector, which needs no `requests` dependency.
+
+**Latest 10 receipts:** [get_last_10_receipts.py](get_last_10_receipts.py)
+
+```bash
+python get_last_10_receipts.py
+python get_last_10_receipts.py --limit 25
+```
+
+The server-side OData query uses `$filter=Posted eq true and DeletionMark eq false`, `$orderby=Date desc,Ref_Key desc`, and `$top=10` by default. Each selected GUID is used to fetch its complete document. If fewer than ten posted receipts are available, the script returns fewer. If descending date ordering is visibly ignored by the test server, the script warns and scans the demo; you can independently force a full demo scan using `--scan`. That fallback is for small test databases only. A capped response cannot always prove that the server returned the correct latest records.
+
+**Receipts from the last X minutes:** [get_receipts_last_minutes.py](get_receipts_last_minutes.py)
+
+```bash
+python get_receipts_last_minutes.py --minutes 5
+python get_receipts_last_minutes.py --minutes 30 --timezone Asia/Yerevan
+python get_receipts_last_minutes.py --minutes 60 --page-size 500
+```
+
+The script computes inclusive start and end times, asks 1C to filter with its OData v3 date literal, and reads all matching pages. For example, a 10-minute window ending at 19:10 would query:
+
+```text
+Posted eq true and DeletionMark eq false
+and Date ge datetime'2026-12-17T19:00:00'
+and Date le datetime'2026-12-17T19:10:00'
+```
+
+The default uses the computer's local time, which must match the infobase's document time. Specify the 1C document time zone when running elsewhere. This simple lab treats dates as local wall-clock seconds and is not DST-transition-aware. The document's Date is its business date, **not necessarily its actual creation, posting, or central synchronization timestamp**. Backdated or late-synchronized sales may therefore be missed by a recent-date query. Production needs durable change tracking or an overlapping window plus reconciliation and deduplication. Both scripts filter drafts and deletion-marked documents, use GET only, and print receipt ID, number, date, warehouse, item quantity, unit price, amount and exact decimal total. If receipts change between list and detail reads, the count can be smaller. The shared query/formatting implementation is [receipt_queries.py](receipt_queries.py). The five new automated tests verify the query parameters, paging, local order fallback, draft exclusion and decimal output with Python mocks; the new time-filter and ordering queries still require a live check on your 1C Mac.
+
+#### Evidence: actual receipt retrieval on the Mac
+
+![Original terminal screenshot of two posted SalesInvoice results](screenshots/receipt-retrieval-live.webp)
+
+The screenshot supplied on 17 December 2026 shows two successfully retrieved posted documents: one with a line of 1 × 850 (total 850) and the synthetic sale with 7 × 300 (total 2,100). It shows details retrieved through OData, not proof that the new date-window filter works. The second receipt is newer although it is displayed second, so the screenshot itself does not establish descending server order. The new scripts explicitly request newest-first ordering and return selected details newest-first.
+
 ## 9. Push a synthetic purchase and sale through Python
 
 Only use the separate local RetailTest database. First back it up if you want to restore the original data.
@@ -563,7 +600,8 @@ If you need to diagnose further, capture the server log, HTTP status/body (with 
 | Python data pulls from 1C | Observed live records |
 | Original warehouse stock calculation | Verified 1 and 4 units |
 | Original live synthetic write experiment | Verified 100 − 7 = 93, draft excluded |
-| Packaged Python examples | Five local automated tests passed; HTTP receiver smoke test passed |
+| Packaged Python examples | Ten local automated tests passed (including five new receipt-query tests); HTTP receiver smoke test passed |
+| New last-10 and time-window queries | Python mock tests passed; exact new queries pending live 1C check |
 | Packaged write script against the original Mac | Pending rerun |
 | Actual 1C-to-Python outbound webhook | Pending BSL compilation and live test |
 | Production deployment, permissions, schema mapping, durable outbox | Not implemented |

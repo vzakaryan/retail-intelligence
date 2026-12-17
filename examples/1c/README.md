@@ -55,6 +55,17 @@ The watch command takes a baseline of posted sales and prints newly visible or c
 
 Posted sales only; an unposted draft does not impact inventory. Stock in the demo is calculated by summing active receipt/expense movements. Real retail configurations can use different entities (including POS receipts, returns, transfers and write-offs), stock balance functions and batch/expiry registers. Discover actual entity names through metadata. Shelf quantity and expiry are not present in this demo schema.
 
+### Query the latest receipts and recent time windows
+
+```bash
+python get_last_10_receipts.py                # Newest 10 posted sales
+python get_last_10_receipts.py --limit 25      # Newest N posted sales
+python get_receipts_last_minutes.py --minutes 5
+python get_receipts_last_minutes.py --minutes 30 --timezone Asia/Yerevan
+```
+
+These scripts use server-side OData filters and fetch detail rows by GUID. The time filter uses the 1C business document Date rather than actual posting or synchronization time. New query scripts were tested with mocks; run them against your test infobase to verify server behavior. See [the detailed guide and live screenshot](SETUP_GUIDE.md#84-retrieve-only-the-latest-receipts-or-receipts-from-the-last-x-minutes).
+
 ## 3. Push synthetic data to 1C
 
 ```bash
@@ -125,7 +136,7 @@ The BSL handler is a configuration-specific example that must be compiled and ch
 python -m unittest discover -s tests -v
 ```
 
-Tests cover receipt extraction (posted only), 100 − 7 = 93 movement reconciliation, pagination, URL/write guards and webhook authentication/idempotency. These are local Python checks using mocks and a temporary database, not a live 1C integration run. Test the OData and BSL scripts against the actual development infobase before relying on them.
+Tests cover the latest receipt limit, time-window filters, ordering, pagination, receipt extraction (posted only), 100 − 7 = 93 movement reconciliation, pagination, URL/write guards and webhook authentication/idempotency. These are local Python checks using mocks and a temporary database, not a live 1C integration run. Test the OData and BSL scripts against the actual development infobase before relying on them.
 
 ## References
 
