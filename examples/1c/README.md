@@ -2,6 +2,8 @@
 
 Standalone examples for **Retail Intelligence**. They are not connected to or bundled with the public React demo. The schema matches the local training/demo infobase used with 1C:Enterprise 8.3.27.2342 on macOS, not a universal 1C retail configuration. The scripts use synthetic data only.
 
+**Full walkthrough:** [SETUP_GUIDE.md](SETUP_GUIDE.md) documents the exact macOS installation, server setup, infobase, external data processor/managed form, OData exposure, receipt retrieval, test writes, webhook setup and troubleshooting from the original experiment.
+
 ## 1. Prepare 1C
 
 Prerequisites: a licensed developer/test installation with the standalone server, a demo infobase containing the entities below, and Python 3.10+.
