@@ -735,3 +735,7 @@ top nav was replaced by a sidebar).
   shows the logo and "Shelf Assistant". The demo now always opens on the login page
   (no stored session). Manager web demo: logo in the sidebar (its own copy,
   `src/components/ui/Logo.tsx`), favicon and iPhone icon from the same files.
+
+## Independent ingestion pilot
+
+See [data_loader](data_loader/README.md) for the isolated Python ingestion backend. The static demo remains fully mocked. Keep customer data, credentials and snapshots outside the repository.

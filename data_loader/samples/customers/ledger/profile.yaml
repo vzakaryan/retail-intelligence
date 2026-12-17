@@ -1,0 +1,39 @@
+source: {type: sql, tenant_id: market, source_id: erp, timezone: Asia/Yerevan, interval: 60}
+sales_recorder: POS
+minimum_rows: {products: 2, warehouses: 1, receipts: 2, receipt_items: 3, movements: 3}
+entities:
+  products:
+    entity: goods
+    mapping: {id: &sku {path: code, values: &codes {'101': M, '202': B}}, name: caption}
+  warehouses:
+    entity: sites
+    mapping: {id: &site {path: site, values: {'77': W}}, name: label}
+  receipts:
+    entity: journal
+    order: bill,seq
+    group_by: [bill]
+    consistent: [site, day, state]
+    mapping:
+      id: bill
+      warehouse: *site
+      posted: {path: state, values: {closed: 'true', open: 'false'}}
+      event_time: {path: day, format: '%d.%m.%Y %H:%M'}
+    items:
+      section: rows
+      mapping:
+        product: *sku
+        quantity: qty
+        unit_price: {path: price, decimal_comma: true}
+        amount: {path: gross, decimal_comma: true}
+  movements:
+    entity: issue_archive
+    union: [issue_current]
+    mapping:
+      id: {parts: [ref, item]}
+      warehouse: *site
+      product: {path: item, values: *codes}
+      quantity: delta
+      recorder: ref
+      recorder_type: {constant: POS}
+      direction: {constant: Expense}
+      posted: {constant: true}

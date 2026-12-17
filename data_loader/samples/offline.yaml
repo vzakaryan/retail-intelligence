@@ -1,0 +1,20 @@
+approved: false
+source: {type: 1cd_offline, tenant_id: lab, source_id: snapshot, path: /private/RetailTest_copy.1CD, offline_copy: true, timezone: Asia/Yerevan}
+entities:
+  receipts:
+    entity: _DOCUMENT55
+    mapping:
+      id: {path: _IDRREF, guid: true}
+      warehouse: {path: _FLD56RREF, guid: true}
+      event_time: _DATE_TIME
+      posted: _POSTED
+      deleted: _MARKED
+    items:
+      table: _DOCUMENT55_VT57
+      parent: _DOCUMENT55_IDRREF
+      section: Products
+      mapping:
+        product: {path: _FLD59RREF, guid: true}
+        quantity: _FLD60
+        amount: _FLD62
+        unit_price: _FLD61

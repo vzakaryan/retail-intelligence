@@ -1,0 +1,10 @@
+CREATE TABLE goods (code TEXT, caption TEXT);
+CREATE TABLE sites (site TEXT, label TEXT);
+CREATE TABLE journal (bill TEXT, seq INTEGER, site TEXT, day TEXT, state TEXT, code TEXT, qty INTEGER, price TEXT, gross TEXT);
+CREATE TABLE issue_archive (ref TEXT, item TEXT, site TEXT, delta INTEGER);
+CREATE TABLE issue_current (ref TEXT, item TEXT, site TEXT, delta INTEGER);
+INSERT INTO goods VALUES ('101','Milk'),('202','Bread');
+INSERT INTO sites VALUES ('77','Central');
+INSERT INTO journal VALUES ('R1',2,'77','01.01.2025 12:00','closed','202',1,'1,50','1,50'),('R2',1,'77','02.01.2025 12:00','closed','202',1,'1,50','1,50'),('R1',1,'77','01.01.2025 12:00','closed','101',2,'2,50','5,00');
+INSERT INTO issue_archive VALUES ('R1','101','77',-2),('R1','202','77',-1);
+INSERT INTO issue_current VALUES ('R2','202','77',-1);

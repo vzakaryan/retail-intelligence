@@ -1,0 +1,36 @@
+source: {type: sql, tenant_id: north, source_id: erp, interval: 300}
+sales_recorder: Ticket
+minimum_rows: {products: 2, warehouses: 1, receipts: 2, receipt_items: 3, movements: 3}
+entities:
+  products:
+    entity: articles
+    lookups:
+      - {table: descriptions, local: label, remote: id, fields: {display: title}}
+    mapping: {id: sku, name: display}
+  warehouses:
+    entity: depots
+    mapping: {id: id, name: title}
+  receipts:
+    entity: tickets
+    mapping: {id: id, warehouse: depot, event_time: opened, posted: final}
+    items:
+      table: details
+      parent: ticket
+      order: pos
+      section: lines
+      mapping:
+        product: sku
+        quantity: units
+        unit_price: {path: cents, factor: '0.01'}
+        amount: {path: cents, factor: '0.01', multiply_by: units}
+  movements:
+    entity: dispatch
+    mapping:
+      id: id
+      product: sku
+      warehouse: depot
+      quantity: {path: units, factor: -1}
+      recorder: ticket
+      recorder_type: {constant: Ticket}
+      direction: {constant: Expense}
+      posted: {constant: true}

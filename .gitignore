@@ -4,3 +4,13 @@ dist
 *.local
 .vite
 .claude/
+
+# Private ingestion state
+*.1[Cc][Dd]
+*.db*
+*.sqlite*
+/data_loader/private/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env*

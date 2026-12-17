@@ -1,0 +1,9 @@
+approved: true
+source: {type: inbox, tenant_id: demo, source_id: files}
+entities:
+  receipts:
+    entity: sale.posted
+    mapping: {id: document_id, warehouse: payload.warehouse_id, event_time: occurred_at, posted: {constant: true}}
+    items:
+      section: payload.items
+      mapping: {product: product_id, quantity: quantity, unit_price: unit_price, amount: amount}

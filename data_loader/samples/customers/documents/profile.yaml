@@ -1,0 +1,37 @@
+source: {type: sql, tenant_id: express, source_id: erp, interval: 120}
+sales_recorder: checkout
+minimum_rows: {products: 2, warehouses: 1, receipts: 2, receipt_items: 3, movements: 3}
+entities:
+  products:
+    entity: events
+    filters: {kind: product}
+    json_fields: [body]
+    mapping:
+      id: {path: body.key, text: upper}
+      name: {path: body.labels.en, fallback: [body.labels.fallback]}
+  warehouses:
+    entity: events
+    filters: {kind: location}
+    json_fields: [body]
+    mapping: {id: body.key, name: body.name}
+  receipts:
+    entity: events
+    filters: {kind: sale}
+    json_fields: [body]
+    mapping: {id: body.key, warehouse: body.shop.id, posted: body.ok, event_time: body.ts}
+    items:
+      section: body.cart
+      mapping: {product: sku, quantity: qty, unit_price: rate, amount: due}
+  movements:
+    entity: events
+    filters: {kind: issue}
+    json_fields: [body]
+    mapping:
+      id: body.id
+      product: body.sku
+      warehouse: body.site
+      quantity: body.qty
+      recorder: body.doc
+      recorder_type: {constant: checkout}
+      direction: {constant: Expense}
+      posted: {constant: true}

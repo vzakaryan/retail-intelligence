@@ -1,0 +1,15 @@
+approved: true
+source: {type: file, tenant_id: demo, source_id: files, timezone: Asia/Yerevan}
+entities:
+  products:
+    entity: products.csv
+    mapping: {id: Ref_Key, name: Description, code: Code}
+  warehouses:
+    entity: warehouses.csv
+    mapping: {id: Ref_Key, name: Description}
+  receipts:
+    entity: receipts.json
+    mapping: {id: Ref_Key, warehouse: Warehouse_Key, event_time: Date, posted: Posted, deleted: DeletionMark}
+    items:
+      section: Products
+      mapping: {product: Product_Key, quantity: Quantity, unit_price: Price, amount: Amount}

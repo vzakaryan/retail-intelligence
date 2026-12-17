@@ -1,0 +1,12 @@
+CREATE TABLE descriptions (id INTEGER PRIMARY KEY, title TEXT);
+CREATE TABLE articles (sku TEXT PRIMARY KEY, label INTEGER REFERENCES descriptions);
+CREATE TABLE depots (id TEXT PRIMARY KEY, title TEXT);
+CREATE TABLE tickets (id TEXT PRIMARY KEY, depot TEXT, opened TEXT, final INTEGER);
+CREATE TABLE details (ticket TEXT, pos INTEGER, sku TEXT, units INTEGER, cents INTEGER);
+CREATE TABLE dispatch (id INTEGER PRIMARY KEY, ticket TEXT, sku TEXT, depot TEXT, units INTEGER);
+INSERT INTO descriptions VALUES (10,'Milk'),(20,'Bread');
+INSERT INTO articles VALUES ('M',10),('B',20);
+INSERT INTO depots VALUES ('W','Central');
+INSERT INTO tickets VALUES ('R1','W','2025-01-01T08:00:00Z',1),('R2','W','2025-01-02T08:00:00Z',1);
+INSERT INTO details VALUES ('R1',2,'B',1,150),('R1',1,'M',2,250),('R2',1,'B',1,150);
+INSERT INTO dispatch VALUES (1,'R1','M','W',2),(2,'R1','B','W',1),(3,'R2','B','W',1);

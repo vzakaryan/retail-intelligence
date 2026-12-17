@@ -1,0 +1,46 @@
+approved: true
+source: {type: 1c_odata, url: http://localhost:8080/retail_test/odata/standard.odata, tenant_id: demo, source_id: retailtest, interval: 300, timezone: Asia/Yerevan}
+entities:
+  products:
+    entity: Catalog_Products
+    order: Ref_Key
+    mapping: {id: Ref_Key, name: Description, code: Code}
+  warehouses:
+    entity: Catalog_Warehouses
+    order: Ref_Key
+    mapping: {id: Ref_Key, name: Description}
+  receipts:
+    entity: Document_SalesInvoice
+    order: Date,Ref_Key
+    detail: Ref_Key
+    mapping: {id: Ref_Key, warehouse: Warehouse_Key, event_time: Date, posted: {path: Posted, required: true}, deleted: {path: DeletionMark, required: true}}
+    items:
+      section: Products
+      mapping: {product: Product_Key, quantity: Quantity, unit_price: Price, amount: Amount}
+  invoices:
+    entity: Document_SupplierInvoice
+    order: Date,Ref_Key
+    detail: Ref_Key
+    mapping: {id: Ref_Key, number: Number, version: DataVersion, warehouse: Warehouse_Key, event_time: Date, posted: {path: Posted, required: true}, deleted: {path: DeletionMark, required: true}}
+    items:
+      section: Products
+      mapping: {line_number: LineNumber, product: Product_Key, quantity: Quantity, unit_price: Price, amount: Amount}
+  movements:
+    entity: AccumulationRegister_ProductsInWarehouses_RecordType
+    order: Recorder_Type,Recorder,LineNumber
+    mapping:
+      id: {parts: [Recorder_Type, Recorder, LineNumber]}
+      warehouse: Warehouse_Key
+      product: Product_Key
+      recorder: {path: Recorder, required: true}
+      recorder_type: {path: Recorder_Type, required: true}
+      direction: {path: RecordType, required: true}
+      event_time: Period
+      posted: {path: Active, required: true}
+      quantity: {path: Quantity, direction: RecordType, signs: {Receipt: 1, Expense: -1}}
+sales_recorder: StandardODATA.Document_SalesInvoice
+purchase_recorder: StandardODATA.Document_SupplierInvoice
+stock_reference:
+  entity: AccumulationRegister_ProductsInWarehouses/Balance()
+  order: Warehouse_Key,Product_Key
+  mapping: {warehouse: Warehouse_Key, product: Product_Key, quantity: QuantityBalance}

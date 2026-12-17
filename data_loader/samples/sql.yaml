@@ -1,0 +1,8 @@
+approved: false
+source: {type: sql, tenant_id: lab, source_id: reporting}
+entities:
+  products:
+    entity: product_report
+    db_schema: reporting
+    cursor: changed_at
+    mapping: {id: product_id, name: title, modified: changed_at}
