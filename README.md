@@ -64,3 +64,7 @@ Rules: no hard-coded UI text (use `t()` and `locales/en.json`); format numbers,
 money and dates only via `src/lib/format.ts`; take all numbers from `src/data`.
 
 See [`CLAUDE.md`](CLAUDE.md) for full product context, decisions and progress.
+
+## 1C integration examples
+
+Separate Python/1C lab for OData reads, local synthetic writes, receipt polling and webhook delivery: [`examples/1c/`](examples/1c/README.md). These examples do not change the mocked apps or enable customer ERP write-back.

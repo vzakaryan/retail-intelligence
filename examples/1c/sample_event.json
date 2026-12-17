@@ -1,0 +1,11 @@
+{
+  "event_id": "demo-event-001",
+  "source_id": "local-retail-test",
+  "event_type": "sale.posted",
+  "document_id": "demo-sale-001",
+  "occurred_at": "2026-12-17T14:30:00Z",
+  "payload": {
+    "warehouse_id": "demo-warehouse",
+    "items": [{"product_id": "demo-product", "quantity": 7, "unit_price": 300, "amount": 2100}]
+  }
+}
