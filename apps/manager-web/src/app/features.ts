@@ -35,6 +35,8 @@ const PAGE_SWITCHES: Record<PageId, boolean> = {
   suppliers: false,
   promotions: false,
   stores: false,
+  /** Integrations (data loader demo, merged from master). */
+  integrations: true,
   settings: false,
   help: false,
 };

@@ -10,7 +10,8 @@
       "stockDemand": "Stock & demand",
       "inventoryHealth": "Inventory health",
       "partnersSales": "Partners & sales",
-      "headOffice": "Head office"
+      "headOffice": "Head office",
+      "data": "Data"
     },
     "items": {
       "today": "My store today",
@@ -23,7 +24,8 @@
       "promotions": "Promotions",
       "stores": "All stores",
       "settings": "Settings",
-      "help": "Help"
+      "help": "Help",
+      "integrations": "Integrations"
     },
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
@@ -89,6 +91,10 @@
     "help": {
       "title": "Help",
       "subtitle": "How Retail Intelligence works"
+    },
+    "integrations": {
+      "title": "Integrations",
+      "subtitle": "Connect a sales or stock system, match its fields to ours and check the data before it syncs"
     }
   },
   "placeholder": {
@@ -1268,6 +1274,184 @@
         "leftover": "Some stock was still left after it ended.",
         "dipAfter": "Sales dropped below normal for a week afterwards: shoppers had stocked up."
       }
+    }
+  },
+  "integrations": {
+    "demo": {
+      "title": "Interactive demo",
+      "text": "Made-up data only. Your edits and test syncs last until you reload the page.",
+      "reset": "Reset demo"
+    },
+    "sourcesTitle": "Data sources",
+    "sources": {
+      "normalized": {
+        "name": "North Market",
+        "shape": "Relational tables · prices in cents"
+      },
+      "ledger": {
+        "name": "Market Foods",
+        "shape": "Flat journal · stock issues in partitions"
+      },
+      "documents": {
+        "name": "Express Grocer",
+        "shape": "Nested JSON · event stream"
+      }
+    },
+    "sourceType": "{{type}} source",
+    "status": {
+      "active": "Syncing every {{seconds}} s",
+      "dirty": "Unsaved changes",
+      "paused": "Sync paused",
+      "on": "Syncing",
+      "off": "Paused"
+    },
+    "steps": {
+      "discover": "Discover",
+      "map": "Map fields",
+      "preview": "Preview",
+      "reconcile": "Reconcile",
+      "schedule": "Schedule"
+    },
+    "actions": {
+      "pause": "Pause sync",
+      "save": "Save draft",
+      "runPreview": "Run preview",
+      "refresh": "Refresh schema",
+      "runAgain": "Run again",
+      "start": "Start test sync",
+      "remove": "Remove",
+      "addField": "Add field",
+      "addEntity": "Add data type",
+      "removeEntity": "Remove data type",
+      "cancel": "Cancel",
+      "apply": "Apply rule"
+    },
+    "notes": {
+      "changed": "Draft changed. Save it or run the preview to check it again.",
+      "saved": "Draft saved in this tab.",
+      "discard": "Discard unsaved changes?",
+      "removeEntity": "Remove this data type from the draft?",
+      "ruleJson": "Check the JSON values in this rule.",
+      "badJson": "Fix the JSON in the filters or lookups first."
+    },
+    "discover": {
+      "tables": "Tables",
+      "columns": "Columns",
+      "mapped": "Data types mapped",
+      "schemaTitle": "Tables in this source",
+      "fields_one": "{{count}} field",
+      "fields_other": "{{count}} fields"
+    },
+    "map": {
+      "settings": "Where the data comes from",
+      "settingsSub": "Source table and settings for {{entity}}",
+      "sourceTable": "Source table",
+      "order": "Sort by",
+      "cursor": "Change marker (cursor)",
+      "section": "Lines section",
+      "table": "Lines table",
+      "parent": "Link to header",
+      "lineOrder": "Line order",
+      "advanced": "Grouping, partitions and lookups",
+      "listHint": "Separate names with commas. Enter filters and lookups as JSON.",
+      "group_by": "Group by",
+      "consistent": "Must match within a group",
+      "union": "Also read tables",
+      "json_fields": "JSON fields",
+      "salesRecorder": "Sales document type",
+      "purchaseRecorder": "Purchase document type",
+      "filters": "Equality filters",
+      "lookups": "Lookup joins",
+      "invalidJson": "Enter valid JSON",
+      "noEntity": "Add a data type to start mapping.",
+      "fieldsHint": "Pick a column or type a nested path (e.g. shop.id). Required fields are marked *.",
+      "destination": "Our field",
+      "sourceField": "Source field",
+      "transformation": "Transformation",
+      "direct": "Direct",
+      "placeholder": "Column or path"
+    },
+    "preview": {
+      "promptTitle": "Check this draft",
+      "promptText": "Preview the records and check sales against stock movements. Nothing leaves your browser.",
+      "title": "Records after mapping",
+      "sub": "Up to 20 rows per data type"
+    },
+    "reconcile": {
+      "ready": "All checks passed. Ready for a test sync.",
+      "title": "Check results",
+      "stage": "Stage",
+      "inserted": "Added",
+      "updated": "Updated",
+      "duplicates": "Unchanged",
+      "failed": "Failed",
+      "stages": {
+        "baseline": "First load",
+        "replay": "Repeat load",
+        "reconciliation": "Sales vs stock"
+      },
+      "differences": "Differences found:"
+    },
+    "issues": {
+      "salesMismatch": "Sales and stock movements don't match",
+      "replayChanged": "Loading the same data again gave a different result"
+    },
+    "checks": {
+      "sales": {
+        "title": "Sales vs stock movements",
+        "receipts": "Receipts",
+        "lines": "Receipt lines",
+        "movements": "Stock movements",
+        "sold": "Units sold",
+        "issued": "Units issued from stock",
+        "amount": "Sales amount"
+      }
+    },
+    "schedule": {
+      "title": "Automatic sync",
+      "text": "Simulates pulling new records from the source in this tab. Reloading the page stops it.",
+      "interval": "Every (seconds, 1–86400)",
+      "active": "Test sync is running",
+      "needsChecks": "Pass the checks before starting a test sync.",
+      "last": "Latest run",
+      "finished": "Finished at {{time}}"
+    },
+    "rule": {
+      "title": "Transform field",
+      "text": "Use JSON for constant, default, values and signs. Separate fallback and parts with commas.",
+      "keys": {
+        "path": "Path",
+        "factor": "Factor",
+        "multiply_by": "Multiply by",
+        "subtract": "Subtract",
+        "text": "Text",
+        "format": "Format",
+        "fallback": "Fallback",
+        "parts": "Parts",
+        "direction": "Direction",
+        "values": "Values",
+        "signs": "Signs",
+        "constant": "Constant",
+        "default": "Default",
+        "decimal_comma": "Decimal comma",
+        "required": "Required",
+        "guid": "GUID"
+      },
+      "textOptions": {
+        "none": "—",
+        "strip": "Trim spaces",
+        "lower": "lower case",
+        "upper": "UPPER CASE"
+      }
+    },
+    "entity": {
+      "products": "Products",
+      "warehouses": "Stores and warehouses",
+      "receipts": "Receipts",
+      "receipt_items": "Receipt lines",
+      "movements": "Stock movements",
+      "invoices": "Invoices",
+      "invoice_items": "Invoice lines"
     }
   }
 }

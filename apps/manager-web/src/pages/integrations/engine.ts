@@ -1,3 +1,9 @@
+// @ts-nocheck
+/**
+ * Integrations mock engine — moved unchanged from the standalone page
+ * (public/integrations/demo.js, merged from master). Synthetic data only;
+ * state lives in memory until the tab is reloaded. Typed in ./types.ts.
+ */
 const examples={
   "normalized": {
     "profile": {
@@ -743,3 +749,5 @@ function demoApi(name,op,body){
   tick();s.timer=setInterval(tick,body.seconds*1000)
  }
 }
+
+export { demoApi };

@@ -16,6 +16,7 @@ import { OverstockPage } from "@/pages/overstock/OverstockPage";
 import { ExpiryPage } from "@/pages/expiry/ExpiryPage";
 import { SuppliersPage } from "@/pages/suppliers/SuppliersPage";
 import { PromotionsPage } from "@/pages/promotions/PromotionsPage";
+import { IntegrationsPage } from "@/pages/integrations/IntegrationsPage";
 import type { PageId } from "@/app/navigation";
 import type { ReactElement } from "react";
 
@@ -30,6 +31,7 @@ const PAGES: Partial<Record<PageId, () => ReactElement>> = {
   writeOffs: () => <ExpiryPage />,
   suppliers: () => <SuppliersPage />,
   promotions: () => <PromotionsPage />,
+  integrations: () => <IntegrationsPage />,
 };
 
 // Hash routing so deep links work on GitHub Pages without server rewrites.

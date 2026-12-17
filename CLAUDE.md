@@ -150,6 +150,11 @@ assumes automation they don't have.
 - Design tokens live in `src/index.css` (`@theme`), copied from
   `docs/design-references/approved/src/styles.css`.
 - Pages not built yet render `src/pages/PlaceholderPage.tsx`.
+- **Integrations page** (`src/pages/integrations/`, route `#/integrations`, sidebar group
+  "Data"): the data-loader demo merged from `master` — pick a source, Discover → Map fields
+  → Preview → Reconcile → Schedule (simulated sync). `engine.ts` is the original mock engine,
+  moved unchanged (`// @ts-nocheck`, typed via `types.ts`); the UI is rebuilt with our
+  components. The old standalone URL `/integrations/` redirects to it.
 
 ## Stocker app (new client direction, Step 24)
 
@@ -739,3 +744,11 @@ top nav was replaced by a sidebar).
 ## Independent ingestion pilot
 
 See [data_loader](data_loader/README.md) for the isolated Python ingestion backend. The static demo remains fully mocked. Keep customer data, credentials and snapshots outside the repository.
+- **Step 27 (2026-12-18): Integrations page in our UI.** Merged `master` into `main`
+  (fast-forward: `data_loader/` Python ingestion pilot, `examples/1c/`, and a standalone
+  integrations demo in `public/integrations/`). That page had its own dark-teal sidebar,
+  green buttons and English-only text, so it was rebuilt as a React page inside the manager
+  app (our sidebar, purple tokens, cards, stepper like the order flow, EN + HY). Same five
+  steps and behaviour; the mock engine is reused as is. `features.ts` → `integrations: true`.
+  Old `/integrations/` links redirect to `#/integrations`. Source names (North Market,
+  Market Foods, Express Grocer) kept from master.

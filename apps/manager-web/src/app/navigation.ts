@@ -1,6 +1,7 @@
 import {
   BadgePercent,
   Boxes,
+  Cable,
   CalendarClock,
   CircleHelp,
   ClipboardList,
@@ -23,6 +24,7 @@ export type PageId =
   | "suppliers"
   | "promotions"
   | "stores"
+  | "integrations"
   | "settings"
   | "help";
 
@@ -74,6 +76,10 @@ export const NAV: NavGroup[] = [
   {
     groupKey: "headOffice",
     items: [{ id: "stores", path: "/stores", icon: Map, design: "approved", chain: true }],
+  },
+  {
+    groupKey: "data",
+    items: [{ id: "integrations", path: "/integrations", icon: Cable, design: "approved" }],
   },
 ];
 
