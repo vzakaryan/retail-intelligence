@@ -4,6 +4,8 @@ Standalone examples for **Retail Intelligence**. They are not connected to or bu
 
 **Full walkthrough:** [SETUP_GUIDE.md](SETUP_GUIDE.md) documents the exact macOS installation, server setup, infobase, external data processor/managed form, OData exposure, receipt retrieval, test writes, webhook setup and troubleshooting from the original experiment.
 
+**Alternative without OData:** [DIRECT_DB_GUIDE.md](DIRECT_DB_GUIDE.md) documents our successful offline raw `.1CD` table read and the experimental reconstructed receipt reader. It uses an optional third-party parser and a separately copied test database only.
+
 ## 1. Prepare 1C
 
 Prerequisites: a licensed developer/test installation with the standalone server, a demo infobase containing the entities below, and Python 3.10+.
@@ -130,7 +132,20 @@ The BSL handler is a configuration-specific example that must be compiled and ch
 - Scope credentials and source IDs per client; use HTTPS, secure secret storage, access controls and monitoring. Customer data does not belong in this public repo. POS devices may sync to the central 1C infobase with a delay.
 - Initial history + periodic balance and receipt reconciliation through a read-side connector are still needed even with push. Use real schema mapping and durable cursors before deploying.
 
-## 5. Automated local tests
+## 5. Direct offline database receipt query (experimental)
+
+After stopping 1C and copying the database to `~/Documents/RetailTest_copy.1CD`, install the optional dependency and run:
+
+```bash
+python -m pip install --no-user -r requirements-direct-db.txt
+python read_receipts_from_1cd.py --inspect
+python read_receipts_from_1cd.py
+python read_receipts_from_1cd.py --minutes 60
+```
+
+See [DIRECT_DB_GUIDE.md](DIRECT_DB_GUIDE.md) for the verified database/table layout, exact field mappings, troubleshooting, and limitations. Never read a live or customer database with the lab parser.
+
+## 6. Automated local tests
 
 ```bash
 python -m unittest discover -s tests -v

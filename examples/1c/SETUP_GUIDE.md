@@ -27,6 +27,8 @@ The original test infobase binary, original installer and configuration/template
 12. [Verification status](#12-verification-status)
 13. [Official platform references](#13-official-platform-references)
 
+**Additional experiment (without OData):** [DIRECT_DB_GUIDE.md](DIRECT_DB_GUIDE.md) records the observed offline binary database read, physical document table mappings, and reconstructed receipt example.
+
 ## 1. Understand the pieces
 
 | Component | What it is |

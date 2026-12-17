@@ -1,0 +1,2 @@
+# Optional, historical third-party alpha parser; not required for OData.
+onec-dtools==0.5.0
